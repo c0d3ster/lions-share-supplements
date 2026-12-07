@@ -45,7 +45,7 @@ jobs:
       # Not the shared setup-project action: it caches node_modules under a key every other
       # job restores, and this job prunes node_modules, which would poison that cache.
       - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
