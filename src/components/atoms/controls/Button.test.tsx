@@ -29,8 +29,8 @@ describe('Button', () => {
       'focus:ring-2',
       'focus:ring-primary/50',
       'bg-primary',
-      'text-text',
-      'hover:bg-primary/90',
+      'text-background',
+      'hover:bg-primary-hover',
       'px-6',
       'py-3',
       'text-base'
