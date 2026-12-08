@@ -1,72 +1,36 @@
-import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
-import Link from 'next/link'
-
-import { ContactForm } from '@/components/molecules'
-import { LandingPageTemplate } from '@/components/templates'
-import { Env } from '@/libs/Env'
-import { getLogoUrl } from '@/utils/logo'
-
-export const dynamic = 'force-dynamic'
-
-export const metadata: Metadata = {
-  title: `${Env.NEXT_PUBLIC_BRAND_NAME} - Modern Web Application`,
-  description:
-    'A modern web application built with Next.js, GraphQL, and TypeScript',
-}
-
-export default async function Index() {
-  const logoUrl = await getLogoUrl()
-
+const HomePage = (): ReactNode => {
   return (
-    <LandingPageTemplate logoUrl={logoUrl}>
-      {/* Main Content */}
-      <div className='flex min-h-screen items-center justify-center'>
-        <div className='text-center'>
-          {logoUrl && (
-            <div className='mb-16 flex justify-center'>
-              <img src={logoUrl} alt='Logo' className='h-32 w-auto' />
-            </div>
-          )}
-          <h2 className='mb-4 text-4xl font-bold text-text'>
-            Welcome to {Env.NEXT_PUBLIC_BRAND_NAME}
+    <>
+      <section className='mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8'>
+        <p className='font-mono text-xs tracking-widest text-primary uppercase'>
+          Doses you can check
+        </p>
+        <h1 className='mt-4 max-w-3xl text-4xl leading-tight font-semibold text-text sm:text-6xl'>
+          Lion&apos;s Share
+        </h1>
+        <p className='mt-6 max-w-2xl text-lg text-text-muted'>
+          Four supplement blends with every active listed at its real dose,
+          next to the research that dose comes from.
+        </p>
+      </section>
+
+      <section
+        id='waitlist'
+        className='scroll-mt-20 border-t border-border bg-surface'
+      >
+        <div className='mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8'>
+          <h2 className='text-3xl font-semibold text-text'>
+            Join the waitlist
           </h2>
-          <p className='mb-8 text-lg text-text-muted'>
-            A modern web application template
-            {' with authentication'}
+          <p className='mt-3 max-w-2xl text-text-muted'>
+            The waitlist opens soon, with 10% off your first order at launch.
           </p>
-
-          {/* Auth Demo Section */}
-          <div className='mb-8 rounded-lg bg-surface p-6'>
-            <h3 className='mb-4 text-xl font-semibold text-text'>
-              Authentication Demo
-            </h3>
-            <div className='space-y-2 text-text-muted'>
-              <p>This template includes:</p>
-              <ul className='ml-4 list-disc space-y-1 text-left'>
-                <li>Public pages (this page)</li>
-                <li>
-                  Protected pages (try accessing{' '}
-                  <Link
-                    href='/profile'
-                    className='text-primary transition-opacity hover:opacity-80'
-                  >
-                    /profile
-                  </Link>{' '}
-                  after signing in)
-                </li>
-                <li>Sign in/up modals</li>
-                <li>User session management</li>
-              </ul>
-            </div>
-          </div>
         </div>
-      </div>
-
-      {/* Contact Form Section */}
-      <div id='contact' className='bg-surface py-16'>
-        <ContactForm />
-      </div>
-    </LandingPageTemplate>
+      </section>
+    </>
   )
 }
+
+export default HomePage

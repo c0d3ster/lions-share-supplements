@@ -1,104 +1,111 @@
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { NavItem } from './SiteHeader'
 
 import { SiteHeader } from './SiteHeader'
 
-// Mock next/navigation
 vi.mock('next/navigation', () => ({
-  usePathname: vi.fn(() => '/'),
+  usePathname: vi.fn(() => '/research'),
 }))
 
-// Mock next/image
-vi.mock('next/image', () => ({
-  default: vi.fn(),
-}))
-
-// Mock Clerk
 vi.mock('@clerk/nextjs', () => ({
-  useUser: vi.fn(() => ({
-    user: null,
-    isLoaded: true,
-  })),
-  SignInButton: vi.fn(({ children }: any) => children),
-  SignOutButton: vi.fn(({ children }: any) => children),
+  useUser: vi.fn(() => ({ user: null, isLoaded: true })),
+  SignInButton: vi.fn(({ children }: { children: React.ReactNode }) => children),
+  SignOutButton: vi.fn(({ children }: { children: React.ReactNode }) => children),
 }))
 
-// Mock window properties to prevent hanging
-Object.defineProperty(window, 'scrollY', { value: 0, writable: true })
-
-// Menu items matching the actual template
-const sampleMenuItems: NavItem[] = [
-  { id: 'home', label: 'Home', href: '/' },
-  { id: 'contact', label: 'Contact', href: '/#contact' },
+const menuItems: NavItem[] = [
+  { id: 'blends', label: 'Blends', href: '/blends' },
+  { id: 'research', label: 'Research', href: '/research' },
 ]
 
+const cta = { label: 'Join the waitlist', href: '/#waitlist' }
+
 describe('SiteHeader', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-    cleanup()
-  })
-
   afterEach(() => {
-    cleanup()
-  })
-
-  it('renders header element', () => {
-    render(<SiteHeader menuItems={sampleMenuItems} />)
-
-    const header = screen.getByRole('banner')
-
-    expect(header).toBeInTheDocument()
-  })
-
-  it('renders logo text', () => {
-    render(<SiteHeader menuItems={sampleMenuItems} />)
-
-    const logo = screen.getByText('LOGO')
-
-    expect(logo).toBeInTheDocument()
-  })
-
-  it('renders navigation menu items', () => {
-    render(<SiteHeader menuItems={sampleMenuItems} />)
-
-    expect(screen.getByText('Home')).toBeInTheDocument()
-    expect(screen.getByText('Contact')).toBeInTheDocument()
-  })
-
-  it('renders Sign In button when user is not logged in', () => {
-    vi.stubEnv('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY', 'pk_test_stub')
-    render(<SiteHeader menuItems={sampleMenuItems} />)
-
-    expect(screen.getByText('Sign In')).toBeInTheDocument()
-
     vi.unstubAllEnvs()
   })
 
-  it('renders correct href attributes for menu items', () => {
-    render(<SiteHeader menuItems={sampleMenuItems} />)
+  it('renders the brand link and logo', () => {
+    render(<SiteHeader menuItems={menuItems} logoUrl='/lion-logo.svg' />)
 
-    const homeLink = screen.getByText('Home').closest('a')
-    const contactLink = screen.getByText('Contact').closest('a')
+    const brand = screen.getByRole('link', { name: "Lion's Share" })
 
-    expect(homeLink).toHaveAttribute('href', '/')
-    expect(contactLink).toHaveAttribute('href', '/#contact')
+    expect(brand).toHaveAttribute('href', '/')
+    expect(brand.querySelector('img')).toHaveAttribute('src', '/lion-logo.svg')
   })
 
-  it('applies correct styling classes to menu items', () => {
-    render(<SiteHeader menuItems={sampleMenuItems} />)
+  it('renders menu items in the main nav and marks the active one', () => {
+    render(<SiteHeader menuItems={menuItems} />)
 
-    const homeLink = screen.getByText('Home').closest('a')
+    const nav = screen.getByRole('navigation', { name: 'Main' })
 
-    expect(homeLink).toHaveClass('text-sm', 'font-medium', 'transition-colors')
+    expect(within(nav).getByRole('link', { name: 'Blends' })).toHaveAttribute(
+      'href',
+      '/blends'
+    )
+    expect(
+      within(nav).getByRole('link', { name: 'Research' })
+    ).toHaveAttribute('aria-current', 'page')
+    expect(
+      within(nav).getByRole('link', { name: 'Blends' })
+    ).not.toHaveAttribute('aria-current')
   })
 
-  it('renders without errors when no menu items provided', () => {
+  it('renders the waitlist call to action', () => {
+    render(<SiteHeader menuItems={menuItems} cta={cta} />)
+
+    expect(
+      screen.getByRole('link', { name: 'Join the waitlist' })
+    ).toHaveAttribute('href', '/#waitlist')
+  })
+
+  it('opens and closes the mobile menu', () => {
+    render(<SiteHeader menuItems={menuItems} cta={cta} />)
+
+    const toggle = screen.getByRole('button', { name: 'Open menu' })
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('navigation', { name: 'Mobile' })).toBeNull()
+
+    fireEvent.click(toggle)
+
+    const mobileNav = screen.getByRole('navigation', { name: 'Mobile' })
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(
+      within(mobileNav).getByRole('link', { name: 'Research' })
+    ).toBeInTheDocument()
+    expect(
+      within(mobileNav).getByRole('link', { name: 'Join the waitlist' })
+    ).toBeInTheDocument()
+
+    const blendsLink = within(mobileNav).getByRole('link', { name: 'Blends' })
+    // jsdom can't navigate; keep the click to the menu's own handler
+    blendsLink.addEventListener('click', (event) => event.preventDefault())
+    fireEvent.click(blendsLink)
+
+    expect(screen.queryByRole('navigation', { name: 'Mobile' })).toBeNull()
+  })
+
+  it('hides the Clerk section by default, even with a key', () => {
+    vi.stubEnv('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY', 'pk_test_stub')
+    render(<SiteHeader menuItems={menuItems} />)
+
+    expect(screen.queryByText('Sign In')).toBeNull()
+  })
+
+  it('shows Sign In when auth is enabled and configured', () => {
+    vi.stubEnv('NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY', 'pk_test_stub')
+    render(<SiteHeader menuItems={menuItems} showAuth />)
+
+    expect(screen.getByText('Sign In')).toBeInTheDocument()
+  })
+
+  it('renders with no menu items', () => {
     render(<SiteHeader menuItems={[]} />)
 
-    const header = screen.getByRole('banner')
-
-    expect(header).toBeInTheDocument()
+    expect(screen.getByRole('banner')).toBeInTheDocument()
   })
 })

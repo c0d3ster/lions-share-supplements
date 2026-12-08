@@ -2,14 +2,23 @@ import type { MetadataRoute } from 'next'
 
 import { getBaseUrl } from '@/utils/Env'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: `${getBaseUrl()}/`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.7,
-    },
-    // Add more URLs here
-  ]
+const PAGES: { path: string; priority: number }[] = [
+  { path: '/', priority: 1 },
+  { path: '/contact', priority: 0.5 },
+  { path: '/privacy', priority: 0.3 },
+  { path: '/terms', priority: 0.3 },
+]
+
+const sitemap = (): MetadataRoute.Sitemap => {
+  const baseUrl = getBaseUrl()
+  const lastModified = new Date()
+
+  return PAGES.map(({ path, priority }) => ({
+    url: `${baseUrl}${path}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority,
+  }))
 }
+
+export default sitemap

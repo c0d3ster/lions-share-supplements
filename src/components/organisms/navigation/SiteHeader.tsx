@@ -1,41 +1,61 @@
 'use client'
 
+import type { ReactNode } from 'react'
+
 import { SignInButton, SignOutButton, useUser } from '@clerk/nextjs'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useState } from 'react'
 
 export type NavItem = {
+  id: string
   label: string
   href: string
-  id: string
-  hideOnMobile?: boolean
+}
+
+type NavCta = {
+  label: string
+  href: string
 }
 
 type SiteHeaderProps = {
   menuItems: NavItem[]
-  activeItem?: string
+  cta?: NavCta
   logoUrl?: string
+  // Clerk sign in/out; off for the Phase 1 brand site
+  showAuth?: boolean
 }
 
-const NavAuthSection = () => {
+const MOBILE_MENU_ID = 'site-mobile-menu'
+
+const linkBase = 'text-sm font-medium transition-colors'
+const linkIdle = 'text-text hover:text-primary'
+const linkActive = 'text-primary'
+
+const ctaClasses =
+  'items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+
+const isActiveHref = (pathname: string, href: string): boolean => {
+  if (href === '/') return pathname === '/'
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+const NavAuthSection = (): ReactNode => {
   const { user, isLoaded } = useUser()
 
   if (!isLoaded) return null
 
+  const authButtonClasses = `${linkBase} ${linkIdle}`
+
   return user ? (
     <SignOutButton>
-      <button
-        type='button'
-        className='text-sm text-text-muted hover:text-primary'
-      >
+      <button type='button' className={authButtonClasses}>
         Sign Out
       </button>
     </SignOutButton>
   ) : (
     <SignInButton mode='modal'>
-      <button
-        type='button'
-        className='text-sm text-text-muted hover:text-primary'
-      >
+      <button type='button' className={authButtonClasses}>
         Sign In
       </button>
     </SignInButton>
@@ -44,48 +64,125 @@ const NavAuthSection = () => {
 
 export const SiteHeader = ({
   menuItems,
-  activeItem = 'home',
+  cta,
   logoUrl,
-}: SiteHeaderProps) => {
-  const clerkEnabled = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)
+  showAuth = false,
+}: SiteHeaderProps): ReactNode => {
+  const pathname = usePathname() ?? '/'
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const clerkEnabled =
+    showAuth && Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)
+
+  const closeMenu = (): void => setMenuOpen(false)
+
+  const linkClasses = (href: string): string =>
+    `${linkBase} ${isActiveHref(pathname, href) ? linkActive : linkIdle}`
 
   return (
-    <header className='fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-surface shadow-lg'>
-      <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-        <div className='flex h-16 items-center justify-between'>
-          {/* Logo */}
-          <div className='flex flex-1 items-center'>
-            <Link href='/'>
-              {logoUrl ? (
-                <img src={logoUrl} alt='Logo' className='h-12 w-auto' />
-              ) : (
-                <span className='text-lg font-semibold text-text'>LOGO</span>
-              )}
-            </Link>
-          </div>
+    <header className='sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur'>
+      <div className='mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
+        <Link
+          href='/'
+          className='flex items-center gap-2 text-text'
+          onClick={closeMenu}
+        >
+          {logoUrl && (
+            <img src={logoUrl} alt='' className='size-9' aria-hidden='true' />
+          )}
+          <span className='font-serif text-xl font-semibold tracking-tight'>
+            Lion&apos;s Share
+          </span>
+        </Link>
 
-          {/* Navigation */}
-          <nav className='flex space-x-8'>
-            {menuItems.map((item) => {
-              const isActive = activeItem === item.id
-              return (
+        <nav aria-label='Main' className='hidden items-center gap-8 md:flex'>
+          {menuItems.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className={linkClasses(item.href)}
+              aria-current={
+                isActiveHref(pathname, item.href) ? 'page' : undefined
+              }
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className='flex items-center gap-3'>
+          {clerkEnabled && (
+            <div className='hidden md:block'>
+              <NavAuthSection />
+            </div>
+          )}
+          {cta && (
+            <Link href={cta.href} className={`${ctaClasses} hidden sm:inline-flex`}>
+              {cta.label}
+            </Link>
+          )}
+          <button
+            type='button'
+            className='inline-flex size-10 items-center justify-center rounded-md text-text hover:text-primary md:hidden'
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls={MOBILE_MENU_ID}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg
+              viewBox='0 0 24 24'
+              className='size-6'
+              fill='none'
+              stroke='currentColor'
+              strokeWidth={1.75}
+              strokeLinecap='round'
+              aria-hidden='true'
+            >
+              {menuOpen ? (
+                <path d='M6 6l12 12M18 6L6 18' />
+              ) : (
+                <path d='M4 7h16M4 12h16M4 17h16' />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          id={MOBILE_MENU_ID}
+          aria-label='Mobile'
+          className='border-t border-border bg-background px-4 pt-2 pb-6 md:hidden'
+        >
+          <ul className='flex flex-col'>
+            {menuItems.map((item) => (
+              <li key={item.id}>
                 <Link
-                  key={item.label}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors ${isActive ? 'text-primary' : 'text-text-muted hover:text-primary'} ${item.hideOnMobile ? 'hidden sm:block' : ''}`}
+                  className={`block py-3 ${linkClasses(item.href)}`}
+                  onClick={closeMenu}
                 >
                   {item.label}
                 </Link>
-              )
-            })}
-          </nav>
-
-          {/* Auth */}
-          <div className='flex flex-1 items-center justify-end'>
-            {clerkEnabled && <NavAuthSection />}
-          </div>
-        </div>
-      </div>
+              </li>
+            ))}
+          </ul>
+          {clerkEnabled && (
+            <div className='py-3'>
+              <NavAuthSection />
+            </div>
+          )}
+          {cta && (
+            <Link
+              href={cta.href}
+              className={`${ctaClasses} mt-3 flex w-full`}
+              onClick={closeMenu}
+            >
+              {cta.label}
+            </Link>
+          )}
+        </nav>
+      )}
     </header>
   )
 }
