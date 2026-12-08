@@ -1,11 +1,13 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import RootLayout from './layout'
+import RootLayout, { metadata } from './layout'
 
-// Mock Next.js components
+// Mock Next.js fonts
 vi.mock('next/font/google', () => ({
-  Inter: () => ({ className: 'inter-font' }),
+  Fraunces: () => ({ variable: 'font-fraunces' }),
+  Inter: () => ({ variable: 'font-inter' }),
+  JetBrains_Mono: () => ({ variable: 'font-jetbrains-mono' }),
 }))
 
 // Mock Clerk
@@ -51,5 +53,13 @@ describe('RootLayout', () => {
     expect(document.documentElement.tagName).toBe('HTML')
     expect(document.documentElement.getAttribute('lang')).toBe('en')
     expect(document.body).toBeInTheDocument()
+  })
+
+  it('uses the Lion\'s Share name in metadata', () => {
+    expect(metadata.title).toEqual({
+      default: "Lion's Share",
+      template: "%s | Lion's Share",
+    })
+    expect(metadata.applicationName).toBe("Lion's Share")
   })
 })

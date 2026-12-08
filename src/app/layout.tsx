@@ -1,21 +1,59 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
+
+import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google'
 
 import { ProvidersWrapper } from '@/providers'
+import { getBaseUrl } from '@/utils/Env'
 import '@/styles/global.css'
 
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-fraunces',
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
+
+const DESCRIPTION =
+  "Lion's Share supplement blends, with every dose listed and linked to the research behind it."
+
 export const metadata: Metadata = {
-  title: 'Next.js GraphQL Template',
-  description:
-    'A modern full-stack template with Next.js, GraphQL, and TypeScript',
+  metadataBase: new URL(getBaseUrl()),
+  title: {
+    default: "Lion's Share",
+    template: "%s | Lion's Share",
+  },
+  description: DESCRIPTION,
+  applicationName: "Lion's Share",
+  openGraph: {
+    siteName: "Lion's Share",
+    title: "Lion's Share",
+    description: DESCRIPTION,
+    type: 'website',
+  },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+type RootLayoutProps = {
+  children: ReactNode
+}
+
+const RootLayout = ({ children }: RootLayoutProps): ReactNode => {
   return (
-    <html lang='en'>
+    <html
+      lang='en'
+      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <meta name='theme-color' content='#F6F1E8' />
@@ -36,9 +74,11 @@ export default function RootLayout({
         <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
         <link rel='manifest' href='/site.webmanifest' />
       </head>
-      <body>
+      <body className='font-sans antialiased'>
         <ProvidersWrapper>{children}</ProvidersWrapper>
       </body>
     </html>
   )
 }
+
+export default RootLayout

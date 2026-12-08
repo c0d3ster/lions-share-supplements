@@ -3,13 +3,24 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Register colors with Tailwind - must be at root level */
-  --color-primary: rgb(37 99 235); /* blue-600 - darker blue */
-  --color-accent: rgb(16 185 129);
-  --color-background: rgb(17 24 39);
-  --color-surface: rgb(31 41 55);
-  --color-text: rgb(255 255 255);
-  --color-text-muted: rgb(156 163 175);
+  /* Lion's Share palette, from the design canvas */
+  --color-primary: #c25a10;
+  --color-primary-hover: #8f400b;
+  --color-accent: #c25a10;
+  --color-background: #f6f1e8;
+  --color-surface: #fbf8f2;
+  --color-text: #1c1814;
+  --color-text-muted: #6b6158;
+  --color-border: #dccfbd;
+  --color-ink: #1c1814; /* dark footer */
+  --color-ink-muted: #b8ab9a;
+}
+
+/* Font families come from next/font CSS variables set on <html> in src/app/layout.tsx */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 @layer theme {
@@ -21,6 +32,17 @@
 }
 
 @layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
   /* Smooth scrolling for hash navigation (respects user motion preferences) */
   @media (prefers-reduced-motion: no-preference) {
     html {
