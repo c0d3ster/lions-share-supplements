@@ -5,27 +5,7 @@ Inputs: [Website design canvas](https://claude.ai/artifact/LwwSmCLdt2zENeM78MJ7X
 
 ## Design reference
 
-The [design canvas](https://claude.ai/artifact/LwwSmCLdt2zENeM78MJ7XD) is public and is the source of truth for layout, copy and styling. It has three artboards:
-
-| Artboard | Route | Notes |
-| --- | --- | --- |
-| `Main.dc.html` | `/` | Hero, the four blends, waitlist, story, footer with disclaimer |
-| `Research.dc.html` | `/research` | Sourcing standards, then one section per blend with dose, studied range, what the research measured and linked studies |
-| `Drive.dc.html` | `/drive` | Blend page layout; Recover, Cognition and Guardian reuse it |
-
-Brand tokens from the canvas:
-
-| Token | Value |
-| --- | --- |
-| Ivory (background) | `#F6F1E8` |
-| Ink (text) | `#1C1814` |
-| Orange (accent) | `#C25A10` |
-| Dark orange (links, tags) | `#8F400B` |
-| Serif (headings) | Fraunces |
-| Sans (body) | Inter |
-| Mono (doses, labels) | JetBrains Mono |
-
-The logo mark is in the Lion's Share Claude project as `brand/lions-share-logo-mark-final.svg`.
+The [design canvas](https://claude.ai/artifact/LwwSmCLdt2zENeM78MJ7XD) is public and is the source of truth for layout, copy, colors and type. It has Home, Research and Drive artboards; Recover, Cognition and Guardian reuse the Drive layout.
 
 ## Summary
 
@@ -81,10 +61,10 @@ The gate to Phase 3 is a chosen manufacturing path and a real cost per jar. Noth
 
 21 CFR 111 applies to anyone who makes, packages, labels or holds a supplement for sale, at any volume. Two paths get compared on cost per jar:
 
-| Path | What it takes | Cost drivers |
-| --- | --- | --- |
-| Self-manufacture | Written procedures, a master manufacturing record per blend, a batch record per run, identity testing of each dietary ingredient, finished-product specs, FDA facility registration | Testing per lot, insurance, time per batch |
-| Contract manufacturer | Formulas handed over as specs; the co-packer holds the cGMP system | Per-unit price, minimum order quantity |
+| Path                  | What it takes                                                                                                                                                                       | Cost drivers                               |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Self-manufacture      | Written procedures, a master manufacturing record per blend, a batch record per run, identity testing of each dietary ingredient, finished-product specs, FDA facility registration | Testing per lot, insurance, time per batch |
+| Contract manufacturer | Formulas handed over as specs; the co-packer holds the cGMP system                                                                                                                  | Per-unit price, minimum order quantity     |
 
 The current scale-and-premix method is close to a master manufacturing record already.
 
