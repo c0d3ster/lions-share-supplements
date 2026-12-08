@@ -1,0 +1,162 @@
+'use client'
+
+import type { ReactNode } from 'react'
+
+import { zodResolver } from '@hookform/resolvers/zod'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+
+import type { WaitlistFormData } from '@/validations'
+
+import { useJoinWaitlist } from '@/apiClients'
+import { Button } from '@/components/atoms'
+import { logger } from '@/libs/Logger'
+import { Toast } from '@/libs/Toast'
+import { waitlistFormSchema } from '@/validations'
+
+type JoinedState = {
+  launchCode: string
+  alreadyJoined: boolean
+}
+
+const ERROR_MESSAGE = 'Could not join the waitlist. Please try again.'
+
+export const WaitlistForm = (): ReactNode => {
+  const pathname = usePathname()
+  const [joinWaitlist] = useJoinWaitlist()
+  const [joined, setJoined] = useState<JoinedState | null>(null)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<WaitlistFormData>({
+    resolver: zodResolver(waitlistFormSchema),
+    defaultValues: { email: '', consent: false },
+  })
+
+  const onSubmit = async ({
+    email,
+    consent,
+  }: WaitlistFormData): Promise<void> => {
+    try {
+      const result = await joinWaitlist({
+        variables: { input: { email, consent, sourcePage: pathname } },
+      })
+      const signup = result.data?.joinWaitlist
+      if (!signup) {
+        Toast.error(ERROR_MESSAGE)
+        return
+      }
+      setJoined({
+        launchCode: signup.launchCode,
+        alreadyJoined: signup.alreadyJoined,
+      })
+    } catch (error) {
+      logger.error('Waitlist signup error', { error: String(error) })
+      Toast.error(ERROR_MESSAGE)
+    }
+  }
+
+  if (joined) {
+    return (
+      <div
+        role='status'
+        className='max-w-xl rounded border border-border bg-background p-6'
+      >
+        <p className='font-serif text-xl text-text'>
+          {joined.alreadyJoined
+            ? "You're already on the list."
+            : "You're on the list."}
+        </p>
+        <p className='mt-2 text-text-muted'>
+          Your launch code, good for 10% off your first order:
+        </p>
+        <p className='mt-3 font-mono text-2xl tracking-widest text-primary'>
+          {joined.launchCode}
+        </p>
+        {!joined.alreadyJoined && (
+          <p className='mt-3 text-sm text-text-muted'>
+            We also sent it to your inbox.
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className='max-w-xl space-y-4'
+      noValidate
+      aria-label='Join the waitlist'
+    >
+      <div>
+        <label
+          htmlFor='waitlist-email'
+          className='mb-2 block font-mono text-xs tracking-widest text-text-muted uppercase'
+        >
+          Email
+        </label>
+        <div className='flex flex-col gap-3 sm:flex-row'>
+          <input
+            {...register('email')}
+            id='waitlist-email'
+            type='email'
+            autoComplete='email'
+            aria-invalid={errors.email ? 'true' : 'false'}
+            aria-describedby={errors.email ? 'waitlist-email-error' : undefined}
+            className={`w-full rounded border bg-background p-3 text-text focus:ring-2 focus:outline-none ${
+              errors.email
+                ? 'border-red-600 focus:ring-red-600/40'
+                : 'border-border focus:border-primary focus:ring-primary/30'
+            }`}
+            placeholder='you@example.com'
+          />
+          <Button
+            type='submit'
+            disabled={isSubmitting}
+            className='shrink-0 whitespace-nowrap'
+          >
+            {isSubmitting ? 'Joining...' : 'Join the waitlist'}
+          </Button>
+        </div>
+        {errors.email && (
+          <p id='waitlist-email-error' className='mt-1 text-sm text-red-600'>
+            {errors.email.message}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <div className='flex items-start gap-3'>
+          <input
+            {...register('consent')}
+            id='waitlist-consent'
+            type='checkbox'
+            aria-invalid={errors.consent ? 'true' : 'false'}
+            aria-describedby={
+              errors.consent ? 'waitlist-consent-error' : undefined
+            }
+            className='mt-1 size-4 accent-primary'
+          />
+          <label htmlFor='waitlist-consent' className='text-sm text-text-muted'>
+            Email me about the Lion&apos;s Share launch and my launch code. See
+            our{' '}
+            <Link href='/privacy' className='text-primary underline'>
+              privacy policy
+            </Link>
+            .
+          </label>
+        </div>
+        {errors.consent && (
+          <p id='waitlist-consent-error' className='mt-1 text-sm text-red-600'>
+            {errors.consent.message}
+          </p>
+        )}
+      </div>
+    </form>
+  )
+}

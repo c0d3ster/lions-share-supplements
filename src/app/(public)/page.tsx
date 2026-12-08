@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 
 import Link from 'next/link'
 
+import { WaitlistForm } from '@/components/molecules'
+
 const HomePage = (): ReactNode => {
   return (
     <>
@@ -45,6 +47,9 @@ const HomePage = (): ReactNode => {
           <p className='max-w-140 text-lg leading-relaxed text-ink-muted'>
             Join the waitlist and get 10% off your first order when we launch.
           </p>
+          <div className='mt-8'>
+            <WaitlistForm />
+          </div>
         </div>
       </section>
     </>
