@@ -2,3 +2,4 @@
 export * from './billing'
 export * from './contact'
 export * from './user'
+export * from './waitlist'

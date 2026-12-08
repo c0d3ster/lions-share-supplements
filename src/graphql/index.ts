@@ -19,6 +19,7 @@ async function createSchema(): Promise<GraphQLSchema> {
         resolverClasses.ContactResolver,
         resolverClasses.HealthResolver,
         resolverClasses.UserResolver,
+        resolverClasses.WaitlistResolver,
       ],
       validate: false,
       container: {
@@ -29,6 +30,10 @@ async function createSchema(): Promise<GraphQLSchema> {
             return new resolverClasses.ContactResolver(services.contactService)
           if (someClass === resolverClasses.UserResolver)
             return new resolverClasses.UserResolver(services.userService)
+          if (someClass === resolverClasses.WaitlistResolver)
+            return new resolverClasses.WaitlistResolver(
+              services.waitlistService
+            )
           return new (someClass as any)()
         },
       },

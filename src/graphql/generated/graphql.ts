@@ -49,12 +49,24 @@ export type ContactSubmission = {
   readonly submittedAt: Scalars['String']['output'];
 };
 
+export type JoinWaitlistInput = {
+  readonly consent: Scalars['Boolean']['input'];
+  readonly email: Scalars['String']['input'];
+  readonly sourcePage: Scalars['String']['input'];
+};
+
 export type Mutation = {
   readonly __typename?: 'Mutation';
   readonly createBillingPortalSession: BillingSession;
   readonly createCheckoutSession: BillingSession;
+  readonly joinWaitlist: WaitlistSignup;
   readonly submitContactForm: ContactSubmission;
   readonly updateUser: User;
+};
+
+
+export type MutationJoinWaitlistArgs = {
+  input: JoinWaitlistInput;
 };
 
 
@@ -121,6 +133,16 @@ export enum UserRole {
   SuperAdmin = 'SuperAdmin'
 }
 
+export type WaitlistSignup = {
+  readonly __typename?: 'WaitlistSignup';
+  /** True when this email was already on the waitlist */
+  readonly alreadyJoined: Scalars['Boolean']['output'];
+  readonly createdAt: Scalars['String']['output'];
+  readonly email: Scalars['String']['output'];
+  readonly id: Scalars['ID']['output'];
+  readonly launchCode: Scalars['String']['output'];
+};
+
 export type BillingStatusQueryVariables = Exact<{ [key: string]: never; }>;
 
 
@@ -164,6 +186,13 @@ export type UpdateUserMutationVariables = Exact<{
 
 
 export type UpdateUserMutation = { readonly __typename?: 'Mutation', readonly updateUser: { readonly __typename?: 'User', readonly id: string, readonly firstName?: string | null, readonly lastName?: string | null, readonly avatarUrl?: string | null, readonly updatedAt?: string | null } };
+
+export type JoinWaitlistMutationVariables = Exact<{
+  input: JoinWaitlistInput;
+}>;
+
+
+export type JoinWaitlistMutation = { readonly __typename?: 'Mutation', readonly joinWaitlist: { readonly __typename?: 'WaitlistSignup', readonly id: string, readonly email: string, readonly launchCode: string, readonly createdAt: string, readonly alreadyJoined: boolean } };
 
 export const UserDisplayFragmentDoc = gql`
     fragment UserDisplay on User {
@@ -420,3 +449,37 @@ export function useUpdateUserMutation(baseOptions?: ApolloReactHooks.MutationHoo
         return ApolloReactHooks.useMutation<UpdateUserMutation, UpdateUserMutationVariables>(UpdateUserDocument, options);
       }
 export type UpdateUserMutationHookResult = ReturnType<typeof useUpdateUserMutation>;
+export const JoinWaitlistDocument = gql`
+    mutation JoinWaitlist($input: JoinWaitlistInput!) {
+  joinWaitlist(input: $input) {
+    id
+    email
+    launchCode
+    createdAt
+    alreadyJoined
+  }
+}
+    `;
+
+/**
+ * __useJoinWaitlistMutation__
+ *
+ * To run a mutation, you first call `useJoinWaitlistMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useJoinWaitlistMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [joinWaitlistMutation, { data, loading, error }] = useJoinWaitlistMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useJoinWaitlistMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<JoinWaitlistMutation, JoinWaitlistMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<JoinWaitlistMutation, JoinWaitlistMutationVariables>(JoinWaitlistDocument, options);
+      }
+export type JoinWaitlistMutationHookResult = ReturnType<typeof useJoinWaitlistMutation>;

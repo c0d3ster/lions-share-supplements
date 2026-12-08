@@ -68,4 +68,42 @@ export class EmailService {
       throw error
     }
   }
+
+  /**
+   * Send the waitlist confirmation with the visitor's launch code.
+   * Returns false when email is not configured, throws when Resend rejects it.
+   */
+  async sendWaitlistConfirmation(data: {
+    to: string
+    launchCode: string
+  }): Promise<boolean> {
+    if (!this.resend || !Env.WAITLIST_FROM_EMAIL) {
+      logger.warn('Waitlist email not configured - skipping email send', {
+        hasResend: Boolean(this.resend),
+        hasFromEmail: Boolean(Env.WAITLIST_FROM_EMAIL),
+      })
+      return false
+    }
+
+    const launchCode = this.escapeHtml(data.launchCode)
+    // Placeholder copy: final wording is a human step before launch
+    const { error } = await this.resend.emails.send({
+      from: Env.WAITLIST_FROM_EMAIL,
+      to: data.to,
+      subject: "You're on the Lion's Share waitlist",
+      html: `
+        <h2>You're on the list</h2>
+        <p>Thanks for joining the Lion's Share waitlist. We'll email you when the blends launch.</p>
+        <p>Your launch code: <strong>${launchCode}</strong></p>
+        <p>It takes 10% off your first order at launch.</p>
+      `,
+      text: `You're on the list. Thanks for joining the Lion's Share waitlist. We'll email you when the blends launch.\n\nYour launch code: ${data.launchCode}\nIt takes 10% off your first order at launch.`,
+    })
+
+    if (error) {
+      throw new Error(`Resend rejected waitlist email: ${error.message}`)
+    }
+
+    return true
+  }
 }
