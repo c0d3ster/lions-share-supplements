@@ -1,2 +1,2 @@
-export * from './billing' // @module:payments
+export * from './billing'
 export * from './navigation'

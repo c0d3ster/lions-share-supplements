@@ -1,4 +1,4 @@
-import 'reflect-metadata' // @module:graphql
+import 'reflect-metadata'
 import { config } from 'dotenv'
 import { defineConfig } from 'drizzle-kit'
 

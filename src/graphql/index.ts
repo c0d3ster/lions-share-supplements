@@ -15,26 +15,20 @@ async function createSchema(): Promise<GraphQLSchema> {
   if (!schemaPromise) {
     schemaPromise = buildSchema({
       resolvers: [
-        resolverClasses.BillingResolver, // @module:payments
-        resolverClasses.ContactResolver, // @module:email
+        resolverClasses.BillingResolver,
+        resolverClasses.ContactResolver,
         resolverClasses.HealthResolver,
-        resolverClasses.UserResolver, // @module:auth
+        resolverClasses.UserResolver,
       ],
       validate: false,
       container: {
         get(someClass) {
-          // #region @module:payments
           if (someClass === resolverClasses.BillingResolver)
             return new resolverClasses.BillingResolver(services.billingService)
-          // #endregion @module:payments
-          // #region @module:email
           if (someClass === resolverClasses.ContactResolver)
             return new resolverClasses.ContactResolver(services.contactService)
-          // #endregion @module:email
-          // #region @module:auth
           if (someClass === resolverClasses.UserResolver)
             return new resolverClasses.UserResolver(services.userService)
-          // #endregion @module:auth
           return new (someClass as any)()
         },
       },

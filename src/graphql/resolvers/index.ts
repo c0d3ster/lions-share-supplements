@@ -1,4 +1,4 @@
-export { BillingResolver } from './BillingResolver' // @module:payments
-export { ContactResolver } from './ContactResolver' // @module:email
+export { BillingResolver } from './BillingResolver'
+export { ContactResolver } from './ContactResolver'
 export { HealthResolver } from './HealthResolver'
-export { UserResolver } from './UserResolver' // @module:auth
+export { UserResolver } from './UserResolver'

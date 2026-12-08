@@ -1,6 +1,6 @@
 import { pgEnum } from 'drizzle-orm/pg-core'
 
-import { SubscriptionStatus } from '@/graphql/schema/billing' // @module:payments
+import { SubscriptionStatus } from '@/graphql/schema/billing'
 import { UserRole } from '@/graphql/schema/user'
 
 // User role enum for database
@@ -11,7 +11,6 @@ export const userRoleEnum = pgEnum('user_role', [
   UserRole.SuperAdmin,
 ])
 
-// #region @module:payments
 export const subscriptionStatusEnum = pgEnum('subscription_status', [
   SubscriptionStatus.Active,
   SubscriptionStatus.Trialing,
@@ -22,4 +21,3 @@ export const subscriptionStatusEnum = pgEnum('subscription_status', [
   SubscriptionStatus.Unpaid,
   SubscriptionStatus.Paused,
 ])
-// #endregion @module:payments
