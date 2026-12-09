@@ -5,75 +5,57 @@ import Link from 'next/link'
 import type { NavItem } from '@/components/organisms/navigation'
 
 type SiteFooterProps = {
-  // Site pages to list alongside the legal links
+  // Site pages to list ahead of the legal links
   menuItems?: NavItem[]
+  logoUrl?: string
 }
 
 export const FDA_DISCLAIMER =
   'These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.'
 
+// Canvas order: Research, FAQ, Contact, Privacy, Terms
 const legalLinks: NavItem[] = [
+  { id: 'contact', label: 'Contact', href: '/contact' },
   { id: 'privacy', label: 'Privacy', href: '/privacy' },
   { id: 'terms', label: 'Terms', href: '/terms' },
-  { id: 'contact', label: 'Contact', href: '/contact' },
 ]
 
-const linkClasses =
-  'text-sm text-ink-muted transition-colors hover:text-background'
-
-const FooterLinks = ({
-  label,
-  items,
-}: {
-  label: string
-  items: NavItem[]
-}): ReactNode => (
-  <nav aria-label={label}>
-    <h2 className='mb-3 font-mono text-xs tracking-widest text-ink-muted uppercase'>
-      {label}
-    </h2>
-    <ul className='space-y-2'>
-      {items.map((item) => (
-        <li key={item.id}>
-          <Link href={item.href} className={linkClasses}>
-            {item.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  </nav>
-)
-
-export const SiteFooter = ({ menuItems = [] }: SiteFooterProps): ReactNode => {
+export const SiteFooter = ({
+  menuItems = [],
+  logoUrl,
+}: SiteFooterProps): ReactNode => {
   const year = new Date().getFullYear()
+  const links = [...menuItems, ...legalLinks]
 
   return (
-    <footer className='bg-ink text-background'>
-      <div className='mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8'>
-        <div className='flex flex-col gap-10 md:flex-row md:justify-between'>
-          <div className='max-w-sm'>
-            <p className='font-serif text-2xl font-semibold'>Lion&apos;s Share</p>
-            <p className='mt-3 text-sm text-ink-muted'>
-              Every dose on the label, and the research behind it.
-            </p>
-          </div>
-
-          <div className='flex gap-16'>
-            {menuItems.length > 0 && (
-              <FooterLinks label='Explore' items={menuItems} />
-            )}
-            <FooterLinks label='Company' items={legalLinks} />
-          </div>
+    <footer className='border-t border-ink-border bg-ink text-ink-muted'>
+      <div className='mx-auto flex max-w-300 flex-wrap justify-between gap-10 px-4 pt-14 pb-12 sm:px-10'>
+        <div className='flex items-center gap-3'>
+          {logoUrl && (
+            <img src={logoUrl} alt='' className='size-9' aria-hidden='true' />
+          )}
+          <span className='font-serif text-lg tracking-[0.12em] text-ink-text uppercase'>
+            Lion&apos;s Share
+          </span>
         </div>
 
-        <div className='mt-10 border-t border-ink-muted/30 pt-6'>
-          <p className='font-mono text-xs leading-relaxed text-ink-muted'>
-            *{FDA_DISCLAIMER}
-          </p>
-          <p className='mt-4 text-xs text-ink-muted'>
-            &copy; {year} Lion&apos;s Share. All rights reserved.
-          </p>
-        </div>
+        <nav aria-label='Footer' className='flex flex-wrap gap-7 text-[15px]'>
+          {links.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className='text-ink-muted underline transition-colors hover:text-ink-text'
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      <div className='mx-auto max-w-300 px-4 pb-12 sm:px-10'>
+        <p className='border-t border-ink-border pt-6 text-[13px] leading-relaxed text-ink-faint'>
+          {FDA_DISCLAIMER} &copy; {year} Lion&apos;s Share Supplements.
+        </p>
       </div>
     </footer>
   )

@@ -1,31 +1,47 @@
 import type { ReactNode } from 'react'
 
+import Link from 'next/link'
+
 const HomePage = (): ReactNode => {
   return (
     <>
-      <section className='mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8'>
-        <p className='font-mono text-xs tracking-widest text-primary uppercase'>
-          Doses you can check
-        </p>
-        <h1 className='mt-4 max-w-3xl text-4xl leading-tight font-semibold text-text sm:text-6xl'>
-          Lion&apos;s Share
-        </h1>
-        <p className='mt-6 max-w-2xl text-lg text-text-muted'>
-          Four supplement blends with every active listed at its real dose,
-          next to the research that dose comes from.
-        </p>
+      <section className='mx-auto flex max-w-300 flex-wrap items-center gap-14 px-4 pt-22 pb-18 sm:px-10'>
+        <div className='min-w-0 flex-[1_1_520px]'>
+          <p className='mb-6 font-mono text-[13px] tracking-[0.08em] text-primary-hover uppercase'>
+            Four blends · Morning and night · Every dose on the label
+          </p>
+          <h1 className='leading-1.04 mb-7 text-5xl font-normal tracking-[-0.01em] sm:text-[68px]'>
+            The lion&apos;s share of what actually works.
+          </h1>
+          <p className='leading-1.6 mb-9 max-w-140 text-[19px] text-text-soft'>
+            Most supplement labels are a guessing game. Proprietary blends hide
+            the numbers, doses are too small to do anything, and ingredients get
+            picked for the label instead of the results. Lion&apos;s Share ends
+            the guessing.
+          </p>
+          <div className='flex flex-wrap gap-3.5'>
+            <Link
+              href='#waitlist'
+              className='rounded-[2px] bg-primary px-[26px] py-4 text-base font-medium text-primary-contrast transition-colors hover:bg-primary-hover hover:text-primary-contrast'
+            >
+              Join the waitlist
+            </Link>
+          </div>
+        </div>
+        <div className='flex flex-[1_1_380px] justify-center'>
+          <img
+            src='/lion-logo.svg'
+            alt="Lion's Share mark, a lion head drawn as a molecular diagram"
+            className='h-auto w-full max-w-110'
+          />
+        </div>
       </section>
 
-      <section
-        id='waitlist'
-        className='scroll-mt-20 border-t border-border bg-surface'
-      >
-        <div className='mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8'>
-          <h2 className='text-3xl font-semibold text-text'>
-            Join the waitlist
-          </h2>
-          <p className='mt-3 max-w-2xl text-text-muted'>
-            The waitlist opens soon, with 10% off your first order at launch.
+      <section id='waitlist' className='scroll-mt-4 bg-ink text-ink-text'>
+        <div className='mx-auto max-w-300 px-4 py-24 sm:px-10'>
+          <h2 className='mb-4 text-5xl font-normal'>Get first access</h2>
+          <p className='leading-1.6 max-w-140 text-lg text-ink-muted'>
+            Join the waitlist and get 10% off your first order when we launch.
           </p>
         </div>
       </section>
