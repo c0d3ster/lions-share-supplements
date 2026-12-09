@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { SignInButton, SignOutButton, useUser } from '@clerk/nextjs'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export type NavItem = {
   id: string
@@ -69,12 +69,25 @@ export const SiteHeader = ({
   showAuth = false,
 }: SiteHeaderProps): ReactNode => {
   const pathname = usePathname() ?? '/'
-  const [menuOpen, setMenuOpen] = useState(false)
+  // Remember the path the menu was opened on; navigating elsewhere closes it
+  const [openedAt, setOpenedAt] = useState<string | null>(null)
+  const menuOpen = openedAt === pathname
 
   const clerkEnabled =
     showAuth && Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)
 
-  const closeMenu = (): void => setMenuOpen(false)
+  const closeMenu = (): void => setOpenedAt(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') setOpenedAt(null)
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   const linkClasses = (href: string): string =>
     `${linkBase} ${isActiveHref(pathname, href) ? linkActive : linkIdle}`
@@ -117,7 +130,10 @@ export const SiteHeader = ({
             </div>
           )}
           {cta && (
-            <Link href={cta.href} className={`${ctaClasses} hidden sm:inline-flex`}>
+            <Link
+              href={cta.href}
+              className={`${ctaClasses} hidden sm:inline-flex`}
+            >
               {cta.label}
             </Link>
           )}
@@ -127,7 +143,7 @@ export const SiteHeader = ({
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => setOpenedAt(menuOpen ? null : pathname)}
           >
             <svg
               viewBox='0 0 24 24'

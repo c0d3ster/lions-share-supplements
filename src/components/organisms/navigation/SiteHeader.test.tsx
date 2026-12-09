@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { usePathname } from 'next/navigation'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { NavItem } from './SiteHeader'
@@ -11,8 +12,12 @@ vi.mock('next/navigation', () => ({
 
 vi.mock('@clerk/nextjs', () => ({
   useUser: vi.fn(() => ({ user: null, isLoaded: true })),
-  SignInButton: vi.fn(({ children }: { children: React.ReactNode }) => children),
-  SignOutButton: vi.fn(({ children }: { children: React.ReactNode }) => children),
+  SignInButton: vi.fn(
+    ({ children }: { children: React.ReactNode }) => children
+  ),
+  SignOutButton: vi.fn(
+    ({ children }: { children: React.ReactNode }) => children
+  ),
 }))
 
 const menuItems: NavItem[] = [
@@ -45,9 +50,10 @@ describe('SiteHeader', () => {
       'href',
       '/blends'
     )
-    expect(
-      within(nav).getByRole('link', { name: 'Research' })
-    ).toHaveAttribute('aria-current', 'page')
+    expect(within(nav).getByRole('link', { name: 'Research' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
     expect(
       within(nav).getByRole('link', { name: 'Blends' })
     ).not.toHaveAttribute('aria-current')
@@ -87,6 +93,37 @@ describe('SiteHeader', () => {
     fireEvent.click(blendsLink)
 
     expect(screen.queryByRole('navigation', { name: 'Mobile' })).toBeNull()
+  })
+
+  it('closes the mobile menu on Escape', () => {
+    render(<SiteHeader menuItems={menuItems} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+
+    expect(
+      screen.getByRole('navigation', { name: 'Mobile' })
+    ).toBeInTheDocument()
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+
+    expect(screen.queryByRole('navigation', { name: 'Mobile' })).toBeNull()
+  })
+
+  it('closes the mobile menu when the pathname changes', () => {
+    const { rerender } = render(<SiteHeader menuItems={menuItems} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }))
+
+    expect(
+      screen.getByRole('navigation', { name: 'Mobile' })
+    ).toBeInTheDocument()
+
+    vi.mocked(usePathname).mockReturnValue('/blends')
+    rerender(<SiteHeader menuItems={menuItems} />)
+
+    expect(screen.queryByRole('navigation', { name: 'Mobile' })).toBeNull()
+
+    vi.mocked(usePathname).mockReturnValue('/research')
   })
 
   it('hides the Clerk section by default, even with a key', () => {
