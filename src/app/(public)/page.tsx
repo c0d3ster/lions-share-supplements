@@ -13,7 +13,7 @@ const HomePage = (): ReactNode => {
           <h1 className='leading-1.04 mb-7 text-5xl font-normal tracking-[-0.01em] sm:text-[68px]'>
             The lion&apos;s share of what actually works.
           </h1>
-          <p className='leading-1.6 mb-9 max-w-140 text-[19px] text-text-soft'>
+          <p className='leading-relaxed mb-9 max-w-140 text-[19px] text-text-soft'>
             Most supplement labels are a guessing game. Proprietary blends hide
             the numbers, doses are too small to do anything, and ingredients get
             picked for the label instead of the results. Lion&apos;s Share ends
@@ -40,7 +40,7 @@ const HomePage = (): ReactNode => {
       <section id='waitlist' className='scroll-mt-4 bg-ink text-ink-text'>
         <div className='mx-auto max-w-300 px-4 py-24 sm:px-10'>
           <h2 className='mb-4 text-5xl font-normal'>Get first access</h2>
-          <p className='leading-1.6 max-w-140 text-lg text-ink-muted'>
+          <p className='leading-relaxed max-w-140 text-lg text-ink-muted'>
             Join the waitlist and get 10% off your first order when we launch.
           </p>
         </div>
