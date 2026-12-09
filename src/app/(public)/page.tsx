@@ -10,7 +10,7 @@ const HomePage = (): ReactNode => {
           <p className='mb-6 font-mono text-[13px] tracking-[0.08em] text-primary-hover uppercase'>
             Four blends · Morning and night · Every dose on the label
           </p>
-          <h1 className='leading-1.04 mb-7 text-5xl font-normal tracking-[-0.01em] sm:text-[68px]'>
+          <h1 className='leading-[1.04] mb-7 text-5xl font-normal tracking-[-0.01em] sm:text-[68px]'>
             The lion&apos;s share of what actually works.
           </h1>
           <p className='leading-relaxed mb-9 max-w-140 text-[19px] text-text-soft'>
