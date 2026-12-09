@@ -36,7 +36,7 @@ test.describe('Waitlist', () => {
   }) => {
     await page.goto('/#waitlist')
 
-    await expect(page.getByLabel('Email', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('Email address')).toBeVisible()
     await expect(page.getByRole('checkbox')).not.toBeChecked()
     await expect(
       page.getByRole('link', { name: 'privacy policy' })
@@ -46,7 +46,7 @@ test.describe('Waitlist', () => {
   test('requires consent', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByLabel('Email', { exact: true }).fill('jane@example.com')
+    await page.getByLabel('Email address').fill('jane@example.com')
     await page.getByRole('button', { name: 'Join the waitlist' }).click()
 
     await expect(page.locator('#waitlist-consent-error')).toBeVisible()
@@ -55,7 +55,7 @@ test.describe('Waitlist', () => {
   test('shows the launch code after signing up', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByLabel('Email', { exact: true }).fill('jane@example.com')
+    await page.getByLabel('Email address').fill('jane@example.com')
     await page.getByRole('checkbox').check()
     await page.getByRole('button', { name: 'Join the waitlist' }).click()
 
@@ -68,7 +68,7 @@ test.describe('Waitlist', () => {
   }) => {
     await page.goto('/')
 
-    await page.getByLabel('Email', { exact: true }).fill('repeat@example.com')
+    await page.getByLabel('Email address').fill('repeat@example.com')
     await page.getByRole('checkbox').check()
     await page.getByRole('button', { name: 'Join the waitlist' }).click()
 

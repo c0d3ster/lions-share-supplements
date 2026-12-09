@@ -67,25 +67,25 @@ export const WaitlistForm = (): ReactNode => {
     return (
       <div
         role='status'
-        className='max-w-xl rounded border border-border bg-background p-6'
+        className='max-w-xl rounded-[2px] border border-ink-border bg-ink-field p-6'
       >
-        <p className='font-serif text-xl text-text'>You&apos;re on the list.</p>
+        <p className='font-serif text-xl text-ink-text'>You&apos;re on the list.</p>
         {joined.launchCode ? (
           <>
-            <p className='mt-2 text-text-muted'>
+            <p className='mt-2 text-ink-muted'>
               Your launch code, good for 10% off your first order:
             </p>
             <p className='mt-3 font-mono text-2xl tracking-widest text-primary'>
               {joined.launchCode}
             </p>
             {joined.confirmationSent && (
-              <p className='mt-3 text-sm text-text-muted'>
+              <p className='mt-3 text-sm text-ink-muted'>
                 We also sent it to your inbox.
               </p>
             )}
           </>
         ) : (
-          <p className='mt-2 text-text-muted'>
+          <p className='mt-2 text-ink-muted'>
             Check your inbox for your launch code, good for 10% off your first
             order.
           </p>
@@ -97,16 +97,16 @@ export const WaitlistForm = (): ReactNode => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className='max-w-xl space-y-4'
+      className='w-full max-w-xl space-y-4'
       noValidate
       aria-label='Join the waitlist'
     >
       <div>
         <label
           htmlFor='waitlist-email'
-          className='mb-2 block font-mono text-xs tracking-widest text-text-muted uppercase'
+          className='mb-2 block text-sm text-ink-muted'
         >
-          Email
+          Email address
         </label>
         <div className='flex flex-col gap-3 sm:flex-row'>
           <input
@@ -116,23 +116,23 @@ export const WaitlistForm = (): ReactNode => {
             autoComplete='email'
             aria-invalid={errors.email ? 'true' : 'false'}
             aria-describedby={errors.email ? 'waitlist-email-error' : undefined}
-            className={`w-full rounded border bg-background p-3 text-text focus:ring-2 focus:outline-none ${
+            className={`h-13 w-full rounded-[2px] border bg-ink-field px-4 text-base text-ink-text placeholder:text-ink-faint focus:ring-2 focus:outline-none ${
               errors.email
-                ? 'border-red-600 focus:ring-red-600/40'
-                : 'border-border focus:border-primary focus:ring-primary/30'
+                ? 'border-red-400 focus:ring-red-400/40'
+                : 'border-text-muted focus:border-primary focus:ring-primary/40'
             }`}
             placeholder='you@example.com'
           />
           <Button
             type='submit'
             disabled={isSubmitting}
-            className='shrink-0 whitespace-nowrap'
+            className='h-13 shrink-0 whitespace-nowrap'
           >
             {isSubmitting ? 'Joining...' : 'Join the waitlist'}
           </Button>
         </div>
         {errors.email && (
-          <p id='waitlist-email-error' className='mt-1 text-sm text-red-600'>
+          <p id='waitlist-email-error' className='mt-1 text-sm text-red-400'>
             {errors.email.message}
           </p>
         )}
@@ -161,17 +161,17 @@ export const WaitlistForm = (): ReactNode => {
             }
             className='mt-1 size-4 accent-primary'
           />
-          <label htmlFor='waitlist-consent' className='text-sm text-text-muted'>
+          <label htmlFor='waitlist-consent' className='text-sm text-ink-muted'>
             Email me about the Lion&apos;s Share launch and my launch code. See
             our{' '}
-            <Link href='/privacy' className='text-primary underline'>
+            <Link href='/privacy' className='text-ink-text underline'>
               privacy policy
             </Link>
             .
           </label>
         </div>
         {errors.consent && (
-          <p id='waitlist-consent-error' className='mt-1 text-sm text-red-600'>
+          <p id='waitlist-consent-error' className='mt-1 text-sm text-red-400'>
             {errors.consent.message}
           </p>
         )}

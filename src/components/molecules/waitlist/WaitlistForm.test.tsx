@@ -33,7 +33,7 @@ const signup = ({
 })
 
 const fillAndSubmit = ({ consent = true }: { consent?: boolean } = {}): void => {
-  fireEvent.change(screen.getByLabelText('Email'), {
+  fireEvent.change(screen.getByLabelText('Email address'), {
     target: { value: 'jane@example.com' },
   })
   if (consent) fireEvent.click(screen.getByRole('checkbox'))
@@ -68,7 +68,7 @@ describe('WaitlistForm', () => {
   it('rejects an invalid email', async () => {
     render(<WaitlistForm />)
 
-    fireEvent.change(screen.getByLabelText('Email'), {
+    fireEvent.change(screen.getByLabelText('Email address'), {
       target: { value: 'nope' },
     })
     fireEvent.click(screen.getByRole('checkbox'))
@@ -135,6 +135,6 @@ describe('WaitlistForm', () => {
       )
     })
 
-    expect(screen.getByLabelText('Email')).toBeInTheDocument()
+    expect(screen.getByLabelText('Email address')).toBeInTheDocument()
   })
 })

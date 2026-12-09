@@ -42,12 +42,15 @@ const HomePage = (): ReactNode => {
       </section>
 
       <section id='waitlist' className='scroll-mt-4 bg-ink text-ink-text'>
-        <div className='mx-auto max-w-300 px-4 py-24 sm:px-10'>
-          <h2 className='mb-4 text-5xl font-normal'>Get first access</h2>
-          <p className='max-w-140 text-lg leading-relaxed text-ink-muted'>
-            Join the waitlist and get 10% off your first order when we launch.
-          </p>
-          <div className='mt-8'>
+        <div className='mx-auto flex max-w-300 flex-wrap items-center justify-between gap-12 px-4 py-24 sm:px-10'>
+          <div className='min-w-0 flex-[1_1_420px]'>
+            <h2 className='mb-4 text-5xl font-normal'>Get first access</h2>
+            <p className='leading-relaxed text-lg text-ink-muted'>
+              Join the waitlist and get 10% off your first order when we
+              launch.
+            </p>
+          </div>
+          <div className='flex min-w-0 flex-[1_1_420px]'>
             <WaitlistForm />
           </div>
         </div>
