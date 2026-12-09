@@ -14,14 +14,20 @@ vi.mock('next/navigation', () => ({
   usePathname: () => '/blends/focus',
 }))
 
-const signup = (alreadyJoined: boolean): object => ({
+const signup = ({
+  launchCode = 'LION-ABCD2345',
+  confirmationSent = true,
+}: {
+  launchCode?: string | null
+  confirmationSent?: boolean
+} = {}): object => ({
   data: {
     joinWaitlist: {
       id: '1',
       email: 'jane@example.com',
-      launchCode: 'LION-ABCD2345',
+      launchCode,
       createdAt: '2026-12-08T00:00:00.000Z',
-      alreadyJoined,
+      confirmationSent,
     },
   },
 })
@@ -75,7 +81,7 @@ describe('WaitlistForm', () => {
   })
 
   it('sends the source page and shows the launch code', async () => {
-    mockJoinWaitlist.mockResolvedValue(signup(false))
+    mockJoinWaitlist.mockResolvedValue(signup())
     render(<WaitlistForm />)
 
     fillAndSubmit()
@@ -88,21 +94,33 @@ describe('WaitlistForm', () => {
           email: 'jane@example.com',
           consent: true,
           sourcePage: '/blends/focus',
+          website: '',
         },
       },
     })
   })
 
-  it('tells a repeat visitor they are already on the list', async () => {
-    mockJoinWaitlist.mockResolvedValue(signup(true))
+  it('only mentions the inbox when the confirmation went out', async () => {
+    mockJoinWaitlist.mockResolvedValue(signup({ confirmationSent: false }))
     render(<WaitlistForm />)
 
     fillAndSubmit()
 
+    expect(await screen.findByText('LION-ABCD2345')).toBeInTheDocument()
     expect(
-      await screen.findByText("You're already on the list.")
-    ).toBeInTheDocument()
-    expect(screen.getByText('LION-ABCD2345')).toBeInTheDocument()
+      screen.queryByText('We also sent it to your inbox.')
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the inbox message without a code for a repeat signup', async () => {
+    mockJoinWaitlist.mockResolvedValue(signup({ launchCode: null }))
+    render(<WaitlistForm />)
+
+    fillAndSubmit()
+
+    expect(await screen.findByText("You're on the list.")).toBeInTheDocument()
+    expect(screen.getByText(/Check your inbox/)).toBeInTheDocument()
+    expect(screen.queryByText('LION-ABCD2345')).not.toBeInTheDocument()
   })
 
   it('shows an error toast when the request fails', async () => {

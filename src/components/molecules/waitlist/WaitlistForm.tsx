@@ -17,8 +17,8 @@ import { Toast } from '@/libs/Toast'
 import { waitlistFormSchema } from '@/validations'
 
 type JoinedState = {
-  launchCode: string
-  alreadyJoined: boolean
+  launchCode?: string | null
+  confirmationSent: boolean
 }
 
 const ERROR_MESSAGE = 'Could not join the waitlist. Please try again.'
@@ -34,16 +34,19 @@ export const WaitlistForm = (): ReactNode => {
     formState: { errors, isSubmitting },
   } = useForm<WaitlistFormData>({
     resolver: zodResolver(waitlistFormSchema),
-    defaultValues: { email: '', consent: false },
+    defaultValues: { email: '', consent: false, website: '' },
   })
 
   const onSubmit = async ({
     email,
     consent,
+    website,
   }: WaitlistFormData): Promise<void> => {
     try {
       const result = await joinWaitlist({
-        variables: { input: { email, consent, sourcePage: pathname } },
+        variables: {
+          input: { email, consent, sourcePage: pathname, website },
+        },
       })
       const signup = result.data?.joinWaitlist
       if (!signup) {
@@ -52,7 +55,7 @@ export const WaitlistForm = (): ReactNode => {
       }
       setJoined({
         launchCode: signup.launchCode,
-        alreadyJoined: signup.alreadyJoined,
+        confirmationSent: signup.confirmationSent,
       })
     } catch (error) {
       logger.error('Waitlist signup error', { error: String(error) })
@@ -66,20 +69,25 @@ export const WaitlistForm = (): ReactNode => {
         role='status'
         className='max-w-xl rounded border border-border bg-background p-6'
       >
-        <p className='font-serif text-xl text-text'>
-          {joined.alreadyJoined
-            ? "You're already on the list."
-            : "You're on the list."}
-        </p>
-        <p className='mt-2 text-text-muted'>
-          Your launch code, good for 10% off your first order:
-        </p>
-        <p className='mt-3 font-mono text-2xl tracking-widest text-primary'>
-          {joined.launchCode}
-        </p>
-        {!joined.alreadyJoined && (
-          <p className='mt-3 text-sm text-text-muted'>
-            We also sent it to your inbox.
+        <p className='font-serif text-xl text-text'>You&apos;re on the list.</p>
+        {joined.launchCode ? (
+          <>
+            <p className='mt-2 text-text-muted'>
+              Your launch code, good for 10% off your first order:
+            </p>
+            <p className='mt-3 font-mono text-2xl tracking-widest text-primary'>
+              {joined.launchCode}
+            </p>
+            {joined.confirmationSent && (
+              <p className='mt-3 text-sm text-text-muted'>
+                We also sent it to your inbox.
+              </p>
+            )}
+          </>
+        ) : (
+          <p className='mt-2 text-text-muted'>
+            Check your inbox for your launch code, good for 10% off your first
+            order.
           </p>
         )}
       </div>
@@ -128,6 +136,17 @@ export const WaitlistForm = (): ReactNode => {
             {errors.email.message}
           </p>
         )}
+      </div>
+
+      {/* Honeypot: hidden from people, bots tend to fill it */}
+      <div aria-hidden='true' className='absolute left-[-9999px]'>
+        <input
+          {...register('website')}
+          type='text'
+          tabIndex={-1}
+          autoComplete='off'
+          placeholder='Leave this empty'
+        />
       </div>
 
       <div>

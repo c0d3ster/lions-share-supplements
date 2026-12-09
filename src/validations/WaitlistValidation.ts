@@ -6,6 +6,8 @@ export const waitlistFormSchema = z.object({
   consent: z
     .boolean()
     .refine((value) => value, 'Please agree to receive waitlist emails'),
+  // Honeypot, left empty by real visitors
+  website: z.string().max(255).optional(),
 })
 
 export type WaitlistFormData = z.infer<typeof waitlistFormSchema>

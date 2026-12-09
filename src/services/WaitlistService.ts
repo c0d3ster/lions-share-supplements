@@ -24,15 +24,32 @@ export const generateLaunchCode = (): string => {
   return code
 }
 
-const toSignup = (
-  record: WaitlistSignupRecord,
-  alreadyJoined: boolean
-): WaitlistSignup => ({
+const toNewSignup = (record: WaitlistSignupRecord): WaitlistSignup => ({
   id: record.id,
   email: record.email,
   launchCode: record.launchCode,
   createdAt: record.createdAt.toISOString(),
-  alreadyJoined,
+  confirmationSent: record.confirmationSentAt != null,
+})
+
+// A repeat signup must not reveal that the email is already a member or its code,
+// since anyone can type any address. The code only goes to that inbox.
+const toRepeatSignup = (
+  record: WaitlistSignupRecord,
+  confirmationSent: boolean
+): WaitlistSignup => ({
+  id: record.id,
+  email: record.email,
+  createdAt: new Date().toISOString(),
+  confirmationSent,
+})
+
+// Returned for honeypot hits: looks like a signup, writes and sends nothing
+const toDecoySignup = (email: string): WaitlistSignup => ({
+  id: 'decoy',
+  email,
+  createdAt: new Date().toISOString(),
+  confirmationSent: true,
 })
 
 export class WaitlistService {
@@ -47,17 +64,28 @@ export class WaitlistService {
     }
 
     const email = parsed.data.email.toLowerCase()
+    if (input.website) return toDecoySignup(email)
+
     const existing = await this.findByEmail(email)
-    if (existing) return toSignup(existing, true)
+    if (existing) return this.handleRepeat(existing)
 
     const { record, alreadyJoined } = await this.insertSignup(
       email,
       parsed.data.sourcePage
     )
-    if (alreadyJoined) return toSignup(record, true)
+    if (alreadyJoined) return this.handleRepeat(record)
+
+    return toNewSignup(await this.sendConfirmation(record))
+  }
+
+  // Re-sends the confirmation only if the first one never went out
+  private async handleRepeat(
+    record: WaitlistSignupRecord
+  ): Promise<WaitlistSignup> {
+    if (record.confirmationSentAt) return toRepeatSignup(record, true)
 
     const confirmed = await this.sendConfirmation(record)
-    return toSignup(confirmed, false)
+    return toRepeatSignup(confirmed, confirmed.confirmationSentAt != null)
   }
 
   private async findByEmail(

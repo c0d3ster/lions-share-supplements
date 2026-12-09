@@ -10,6 +10,12 @@ export class JoinWaitlistInput {
 
   @Field(() => String)
   sourcePage!: string
+
+  @Field(() => String, {
+    nullable: true,
+    description: 'Honeypot: real visitors never fill this in',
+  })
+  website?: string
 }
 
 @ObjectType('WaitlistSignup')
@@ -20,14 +26,18 @@ export class WaitlistSignup {
   @Field(() => String)
   email!: string
 
-  @Field(() => String)
-  launchCode!: string
+  @Field(() => String, {
+    nullable: true,
+    description:
+      'Only set for a new signup; repeat signups get it by email instead',
+  })
+  launchCode?: string
 
   @Field(() => String)
   createdAt!: string
 
   @Field(() => Boolean, {
-    description: 'True when this email was already on the waitlist',
+    description: 'True when the confirmation email went out',
   })
-  alreadyJoined!: boolean
+  confirmationSent!: boolean
 }
