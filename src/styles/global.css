@@ -3,17 +3,24 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Lion's Share palette, from the design canvas */
+  /* Lion's Share palette, hex values from the design canvas */
   --color-primary: #c25a10;
   --color-primary-hover: #8f400b;
+  --color-primary-contrast: #fff8ee; /* text on primary buttons */
   --color-accent: #c25a10;
   --color-background: #f6f1e8;
   --color-surface: #fbf8f2;
+  --color-band: #efe7da; /* tinted section background */
   --color-text: #1c1814;
-  --color-text-muted: #6b6158;
+  --color-text-soft: #4a4238; /* body copy */
+  --color-text-muted: #6b6155;
   --color-border: #dccfbd;
-  --color-ink: #1c1814; /* dark footer */
-  --color-ink-muted: #b8ab9a;
+  --color-border-strong: #c9b79e; /* card outlines */
+  --color-ink: #1c1814; /* dark footer and waitlist band */
+  --color-ink-text: #f3eadb; /* wordmark on dark */
+  --color-ink-muted: #cfc3b1; /* links and copy on dark */
+  --color-ink-faint: #a99c89; /* disclaimer on dark */
+  --color-ink-border: #3a322a; /* rules on dark */
 }
 
 /* Font families come from next/font CSS variables set on <html> in src/app/layout.tsx */

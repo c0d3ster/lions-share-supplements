@@ -28,12 +28,12 @@ type SiteHeaderProps = {
 
 const MOBILE_MENU_ID = 'site-mobile-menu'
 
-const linkBase = 'text-sm font-medium transition-colors'
-const linkIdle = 'text-text hover:text-primary'
-const linkActive = 'text-primary'
+const linkBase = 'text-[15px] transition-colors'
+const linkIdle = 'text-text hover:text-primary-hover'
+const linkActive = 'font-medium text-primary'
 
 const ctaClasses =
-  'items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+  'items-center justify-center rounded-[2px] bg-primary px-5 py-3 text-[15px] font-medium text-primary-contrast transition-colors hover:bg-primary-hover hover:text-primary-contrast focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
 const isActiveHref = (pathname: string, href: string): boolean => {
   if (href === '/') return pathname === '/'
@@ -93,22 +93,22 @@ export const SiteHeader = ({
     `${linkBase} ${isActiveHref(pathname, href) ? linkActive : linkIdle}`
 
   return (
-    <header className='sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur'>
-      <div className='mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8'>
+    <header className='border-b border-border bg-background'>
+      <div className='mx-auto flex max-w-300 flex-wrap items-center justify-between gap-4 px-4 py-[18px] sm:px-10'>
         <Link
           href='/'
-          className='flex items-center gap-2 text-text'
+          className='flex items-center gap-3 text-text hover:text-text'
           onClick={closeMenu}
         >
           {logoUrl && (
-            <img src={logoUrl} alt='' className='size-9' aria-hidden='true' />
+            <img src={logoUrl} alt='' className='size-10' aria-hidden='true' />
           )}
-          <span className='font-serif text-xl font-semibold tracking-tight'>
+          <span className='font-serif text-xl font-semibold tracking-[0.12em] uppercase'>
             Lion&apos;s Share
           </span>
         </Link>
 
-        <nav aria-label='Main' className='hidden items-center gap-8 md:flex'>
+        <nav aria-label='Main' className='hidden items-center gap-7 md:flex'>
           {menuItems.map((item) => (
             <Link
               key={item.id}
@@ -123,7 +123,7 @@ export const SiteHeader = ({
           ))}
         </nav>
 
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-7'>
           {clerkEnabled && (
             <div className='hidden md:block'>
               <NavAuthSection />
@@ -139,7 +139,7 @@ export const SiteHeader = ({
           )}
           <button
             type='button'
-            className='inline-flex size-10 items-center justify-center rounded-md text-text hover:text-primary md:hidden'
+            className='inline-flex size-10 items-center justify-center rounded-[2px] text-text hover:text-primary-hover md:hidden'
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}

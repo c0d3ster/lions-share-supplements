@@ -7,8 +7,11 @@ import { ProvidersWrapper } from '@/providers'
 import { getBaseUrl } from '@/utils/Env'
 import '@/styles/global.css'
 
+// Canvas loads Fraunces 400/600 plus italic, Inter 400/500/600, JetBrains Mono 400/500
 const fraunces = Fraunces({
   subsets: ['latin'],
+  axes: ['opsz'],
+  style: ['normal', 'italic'],
   variable: '--font-fraunces',
   display: 'swap',
 })
