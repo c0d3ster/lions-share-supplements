@@ -106,37 +106,63 @@ describe('WaitlistService', () => {
       email: 'jane@example.com',
       launchCode: 'LION-ABCD2345',
       createdAt: '2026-12-08T00:00:00.000Z',
-      alreadyJoined: false,
+      confirmationSent: true,
     })
   })
 
-  it('returns the existing signup and code for a repeat email', async () => {
-    findFirst.mockResolvedValue(record())
+  it('hides the code for a repeat email whose confirmation already went out', async () => {
+    findFirst.mockResolvedValue(record({ confirmationSentAt: new Date() }))
 
     const result = await service.joinWaitlist(input)
 
     expect(db.insert).not.toHaveBeenCalled()
     expect(sendWaitlistConfirmation).not.toHaveBeenCalled()
-    expect(result).toMatchObject({
-      launchCode: 'LION-ABCD2345',
-      alreadyJoined: true,
-    })
+    expect(result.launchCode).toBeUndefined()
+    expect(result.confirmationSent).toBe(true)
   })
 
-  it('returns the winning row when a concurrent signup takes the email', async () => {
+  it('re-sends the confirmation for a repeat email that never got one', async () => {
+    findFirst.mockResolvedValue(record())
+    sendWaitlistConfirmation.mockResolvedValue(true)
+    updateReturning.mockResolvedValue([
+      record({ confirmationSentAt: new Date() }),
+    ])
+
+    const result = await service.joinWaitlist(input)
+
+    expect(sendWaitlistConfirmation).toHaveBeenCalledWith({
+      to: 'jane@example.com',
+      launchCode: 'LION-ABCD2345',
+    })
+    expect(result.launchCode).toBeUndefined()
+    expect(result.confirmationSent).toBe(true)
+  })
+
+  it('hides the code when a concurrent signup takes the email', async () => {
     findFirst
       .mockResolvedValueOnce(undefined)
-      .mockResolvedValueOnce(record({ launchCode: 'LION-WINNER22' }))
+      .mockResolvedValueOnce(
+        record({
+          launchCode: 'LION-WINNER22',
+          confirmationSentAt: new Date(),
+        })
+      )
     returning.mockResolvedValue([])
 
     const result = await service.joinWaitlist(input)
 
     expect(db.insert).toHaveBeenCalledTimes(1)
     expect(sendWaitlistConfirmation).not.toHaveBeenCalled()
-    expect(result).toMatchObject({
-      launchCode: 'LION-WINNER22',
-      alreadyJoined: true,
-    })
+    expect(result.launchCode).toBeUndefined()
+  })
+
+  it('ignores a filled honeypot without touching the database', async () => {
+    const result = await service.joinWaitlist({ ...input, website: 'spam' })
+
+    expect(findFirst).not.toHaveBeenCalled()
+    expect(db.insert).not.toHaveBeenCalled()
+    expect(sendWaitlistConfirmation).not.toHaveBeenCalled()
+    expect(result.confirmationSent).toBe(true)
   })
 
   it('retries with a new code on a launch code collision', async () => {
@@ -147,7 +173,7 @@ describe('WaitlistService', () => {
     const result = await service.joinWaitlist(input)
 
     expect(db.insert).toHaveBeenCalledTimes(2)
-    expect(result.alreadyJoined).toBe(false)
+    expect(result.confirmationSent).toBe(false)
   })
 
   it('gives up after repeated code collisions', async () => {
@@ -174,7 +200,7 @@ describe('WaitlistService', () => {
     )
     expect(result).toMatchObject({
       launchCode: 'LION-ABCD2345',
-      alreadyJoined: false,
+      confirmationSent: false,
     })
   })
 

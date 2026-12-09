@@ -10,7 +10,7 @@ export const JOIN_WAITLIST = gql`
       email
       launchCode
       createdAt
-      alreadyJoined
+      confirmationSent
     }
   }
 `

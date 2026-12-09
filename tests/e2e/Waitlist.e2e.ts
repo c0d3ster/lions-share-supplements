@@ -21,9 +21,9 @@ test.describe('Waitlist', () => {
               __typename: 'WaitlistSignup',
               id: `signup_${Date.now()}`,
               email,
-              launchCode: sourcePage === '/' ? 'LION-ABCD2345' : 'LION-WRONG000',
               createdAt: new Date().toISOString(),
-              alreadyJoined: email === 'repeat@example.com',
+              launchCode: email === 'repeat@example.com' ? null : (sourcePage === '/' ? 'LION-ABCD2345' : 'LION-WRONG000'),
+              confirmationSent: true,
             },
           },
         }),
@@ -36,7 +36,7 @@ test.describe('Waitlist', () => {
   }) => {
     await page.goto('/#waitlist')
 
-    await expect(page.getByLabel('Email')).toBeVisible()
+    await expect(page.getByLabel('Email', { exact: true })).toBeVisible()
     await expect(page.getByRole('checkbox')).not.toBeChecked()
     await expect(
       page.getByRole('link', { name: 'privacy policy' })
@@ -46,7 +46,7 @@ test.describe('Waitlist', () => {
   test('requires consent', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByLabel('Email').fill('jane@example.com')
+    await page.getByLabel('Email', { exact: true }).fill('jane@example.com')
     await page.getByRole('button', { name: 'Join the waitlist' }).click()
 
     await expect(page.locator('#waitlist-consent-error')).toBeVisible()
@@ -55,7 +55,7 @@ test.describe('Waitlist', () => {
   test('shows the launch code after signing up', async ({ page }) => {
     await page.goto('/')
 
-    await page.getByLabel('Email').fill('jane@example.com')
+    await page.getByLabel('Email', { exact: true }).fill('jane@example.com')
     await page.getByRole('checkbox').check()
     await page.getByRole('button', { name: 'Join the waitlist' }).click()
 
@@ -63,15 +63,17 @@ test.describe('Waitlist', () => {
     await expect(page.getByText('LION-ABCD2345')).toBeVisible()
   })
 
-  test('tells a repeat visitor they are already on the list', async ({
+  test('sends a repeat visitor to their inbox without showing a code', async ({
     page,
   }) => {
     await page.goto('/')
 
-    await page.getByLabel('Email').fill('repeat@example.com')
+    await page.getByLabel('Email', { exact: true }).fill('repeat@example.com')
     await page.getByRole('checkbox').check()
     await page.getByRole('button', { name: 'Join the waitlist' }).click()
 
-    await expect(page.getByText("You're already on the list.")).toBeVisible()
+    await expect(page.getByText("You're on the list.")).toBeVisible()
+    await expect(page.getByText(/Check your inbox/)).toBeVisible()
+    await expect(page.getByText('LION-ABCD2345')).toBeHidden()
   })
 })

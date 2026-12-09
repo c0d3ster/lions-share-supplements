@@ -53,6 +53,8 @@ export type JoinWaitlistInput = {
   readonly consent: Scalars['Boolean']['input'];
   readonly email: Scalars['String']['input'];
   readonly sourcePage: Scalars['String']['input'];
+  /** Honeypot: real visitors never fill this in */
+  readonly website?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type Mutation = {
@@ -135,12 +137,13 @@ export enum UserRole {
 
 export type WaitlistSignup = {
   readonly __typename?: 'WaitlistSignup';
-  /** True when this email was already on the waitlist */
-  readonly alreadyJoined: Scalars['Boolean']['output'];
+  /** True when the confirmation email went out */
+  readonly confirmationSent: Scalars['Boolean']['output'];
   readonly createdAt: Scalars['String']['output'];
   readonly email: Scalars['String']['output'];
   readonly id: Scalars['ID']['output'];
-  readonly launchCode: Scalars['String']['output'];
+  /** Only set for a new signup; repeat signups get it by email instead */
+  readonly launchCode?: Maybe<Scalars['String']['output']>;
 };
 
 export type BillingStatusQueryVariables = Exact<{ [key: string]: never; }>;
@@ -192,7 +195,7 @@ export type JoinWaitlistMutationVariables = Exact<{
 }>;
 
 
-export type JoinWaitlistMutation = { readonly __typename?: 'Mutation', readonly joinWaitlist: { readonly __typename?: 'WaitlistSignup', readonly id: string, readonly email: string, readonly launchCode: string, readonly createdAt: string, readonly alreadyJoined: boolean } };
+export type JoinWaitlistMutation = { readonly __typename?: 'Mutation', readonly joinWaitlist: { readonly __typename?: 'WaitlistSignup', readonly id: string, readonly email: string, readonly launchCode?: string | null, readonly createdAt: string, readonly confirmationSent: boolean } };
 
 export const UserDisplayFragmentDoc = gql`
     fragment UserDisplay on User {
@@ -456,7 +459,7 @@ export const JoinWaitlistDocument = gql`
     email
     launchCode
     createdAt
-    alreadyJoined
+    confirmationSent
   }
 }
     `;
