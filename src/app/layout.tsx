@@ -47,6 +47,8 @@ export const metadata: Metadata = {
   },
 }
 
+const JS_FLAG_SCRIPT = "document.documentElement.dataset.js='1'"
+
 type RootLayoutProps = {
   children: ReactNode
 }
@@ -55,9 +57,12 @@ const RootLayout = ({ children }: RootLayoutProps): ReactNode => {
   return (
     <html
       lang='en'
+      suppressHydrationWarning
       className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        {/* Marks JS as available so Reveal content is only held back when it can be released */}
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <meta name='theme-color' content='#F6F1E8' />
         <link rel='icon' href='/favicon.ico' sizes='48x48' />

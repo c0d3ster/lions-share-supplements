@@ -41,7 +41,7 @@ export const Reveal = ({
           true
         )
       },
-      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' }
     )
     observer.observe(element)
     return (): void => {
