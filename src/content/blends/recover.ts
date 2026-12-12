@@ -4,8 +4,12 @@ export const recover: Blend = {
   slug: 'recover',
   name: 'Recover',
   timeOfDay: 'PM',
+  tier: 'Gold',
   flavor: 'Chocolate Covered Cherry',
   scoopGrams: 5,
+  tagline: 'Even the fiercest lion rests after the hunt.',
+  benefit: 'Sleep, stress and overnight recovery',
+  anchor: 'ashwagandha (KSM-66), 400 mg',
   summary:
     'Sleep, stress and overnight recovery, anchored by KSM-66 ashwagandha. Ashwagandha trials generally ran 8 weeks or longer, so expect the effect to build over weeks rather than the first night.',
   actives: [

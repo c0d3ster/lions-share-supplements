@@ -22,6 +22,12 @@
   --color-ink-faint: #a99c89; /* disclaimer on dark */
   --color-ink-border: #3a322a; /* rules on dark */
   --color-ink-field: #2a241e; /* input fill on dark */
+
+  /* Blend card accents */
+  --color-drive: #8a4410;
+  --color-recover: #8b2e2a;
+  --color-cognition: #3e2416;
+  --color-guardian: #7d6128;
 }
 
 /* Font families come from next/font CSS variables set on <html> in src/app/layout.tsx */

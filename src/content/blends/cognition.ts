@@ -6,8 +6,12 @@ export const cognition: Blend = {
   slug: 'cognition',
   name: 'Cognition',
   timeOfDay: 'AM',
+  tier: 'Silver',
   flavor: 'Double Chocolate',
   scoopGrams: 5,
+  tagline: "The safari doesn't wait for you to catch up.",
+  benefit: 'Focus, memory and mental energy',
+  anchor: "lion's mane, 1,500 mg",
   summary:
     "Focus, memory and mental energy, anchored by lion's mane. With Guardian, lion's mane comes to 2.5 g a day.",
   actives: [

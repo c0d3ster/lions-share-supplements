@@ -6,8 +6,12 @@ export const guardian: Blend = {
   slug: 'guardian',
   name: 'Guardian',
   timeOfDay: 'PM',
+  tier: 'Silver',
   flavor: 'Very Vanilla',
   scoopGrams: 5,
+  tagline: 'Even the strongest beast still needs to protect itself.',
+  benefit: 'Calm, immune and neuroprotective support',
+  anchor: 'reishi, 1,000 mg',
   summary: 'Calm, immune and neuroprotective support, anchored by reishi.',
   actives: [
     {

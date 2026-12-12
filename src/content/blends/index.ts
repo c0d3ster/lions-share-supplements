@@ -12,3 +12,7 @@ export const blends: Blend[] = [drive, recover, cognition, guardian]
 
 export const getBlend = (slug: string): Blend | undefined =>
   blends.find((blend) => blend.slug === slug)
+
+// The other blend taken at the same time of day (Drive + Cognition, Recover + Guardian)
+export const getPair = ({ slug, timeOfDay }: Blend): Blend | undefined =>
+  blends.find((blend) => blend.timeOfDay === timeOfDay && blend.slug !== slug)
