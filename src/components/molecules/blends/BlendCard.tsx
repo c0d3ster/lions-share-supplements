@@ -40,7 +40,7 @@ export const BlendCard = ({
         }`}
       />
       <p
-        className={`mb-5 font-mono text-[13px] ${isGrid ? accent.text : 'text-primary-hover'}`}
+        className={`mb-5 pr-24 font-mono text-[13px] sm:pr-28 ${isGrid ? accent.text : 'text-primary-hover'}`}
       >
         {timeOfDay} · {flavor}
       </p>
