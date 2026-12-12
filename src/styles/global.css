@@ -30,6 +30,27 @@
   --color-guardian: #7d6128;
 }
 
+/* Foil finishes from the jar fronts: gold for Drive and Recover, silver for the mushroom blends */
+@utility bg-foil-gold {
+  background-image: linear-gradient(
+    135deg,
+    #b8913a 0%,
+    #e6cc80 38%,
+    #c9a24c 62%,
+    #e9d18c 100%
+  );
+}
+
+@utility bg-foil-silver {
+  background-image: linear-gradient(
+    135deg,
+    #a9aaa8 0%,
+    #e9e8e3 38%,
+    #bdbdb9 62%,
+    #efeeea 100%
+  );
+}
+
 /* Font families come from next/font CSS variables set on <html> in src/app/layout.tsx */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
