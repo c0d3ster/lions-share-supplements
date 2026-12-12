@@ -43,7 +43,7 @@ const BlendResearchPage = async ({
 
   return (
     <>
-      <div className='mx-auto max-w-300 px-4 pt-10 sm:px-10'>
+      <div className='mx-auto max-w-320 px-4 pt-10 sm:px-10'>
         <Link
           href='/research'
           className='font-mono text-[13px] tracking-[0.06em] text-primary-hover underline hover:text-primary'
