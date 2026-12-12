@@ -5,6 +5,7 @@ import { getBaseUrl } from '@/utils/Env'
 
 const PAGES: { path: string; priority: number }[] = [
   { path: '/', priority: 1 },
+  ...blends.map(({ slug }) => ({ path: `/blends/${slug}`, priority: 0.9 })),
   // Printed on the labels
   { path: '/research', priority: 0.9 },
   ...blends.map(({ slug }) => ({ path: `/research/${slug}`, priority: 0.8 })),

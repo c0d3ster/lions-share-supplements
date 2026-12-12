@@ -2,6 +2,10 @@ import { expect, test } from '@playwright/test'
 
 const PAGES = [
   '/',
+  '/blends/drive',
+  '/blends/recover',
+  '/blends/cognition',
+  '/blends/guardian',
   '/research',
   '/research/drive',
   '/contact',
