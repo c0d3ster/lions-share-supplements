@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { blends, getBlend } from '.'
+import { blends, getBlend, getPair } from '.'
 
 const allActives = blends.flatMap((blend) =>
   blend.actives.map((active) => ({ blend: blend.name, ...active }))
@@ -80,5 +80,22 @@ describe('blend data', () => {
   it('looks blends up by slug', () => {
     expect(getBlend('guardian')?.name).toBe('Guardian')
     expect(getBlend('forge')).toBeUndefined()
+  })
+
+  it.each(blends)('$name card anchor matches its first active dose', (blend) => {
+    const [anchor] = blend.actives
+
+    expect(blend.anchor.endsWith(`, ${anchor!.perScoop.amount}`)).toBe(true)
+  })
+
+  it('pairs blends by time of day', () => {
+    const pairs = blends.map((blend) => [blend.slug, getPair(blend)?.slug])
+
+    expect(pairs).toEqual([
+      ['drive', 'cognition'],
+      ['recover', 'guardian'],
+      ['cognition', 'drive'],
+      ['guardian', 'recover'],
+    ])
   })
 })
