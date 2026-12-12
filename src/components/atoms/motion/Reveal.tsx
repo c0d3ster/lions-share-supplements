@@ -23,6 +23,9 @@ export const Reveal = ({
   const [revealed, setRevealed] = useState(false)
 
   useEffect(() => {
+    // Tells the inline script in layout.tsx that hydration happened, so it
+    // keeps holding Reveal content until it scrolls into view
+    document.documentElement.dataset.hydrated = '1'
     const element = ref.current
     if (!element) return
     // Without IntersectionObserver (old browsers, tests), just show it

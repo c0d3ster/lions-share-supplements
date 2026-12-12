@@ -47,7 +47,14 @@ export const metadata: Metadata = {
   },
 }
 
-const JS_FLAG_SCRIPT = "document.documentElement.dataset.js='1'"
+// Marks JS as available so Reveal content is only held back when it can be
+// released. If React hasn't hydrated (no Reveal has mounted) after a few
+// seconds, drops the mark so the animations play and the content shows.
+const JS_FLAG_SCRIPT = [
+  'var d=document.documentElement;',
+  "d.dataset.js='1';",
+  'setTimeout(function(){if(!d.dataset.hydrated)delete d.dataset.js},3000)',
+].join('')
 
 type RootLayoutProps = {
   children: ReactNode
@@ -61,7 +68,6 @@ const RootLayout = ({ children }: RootLayoutProps): ReactNode => {
       className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        {/* Marks JS as available so Reveal content is only held back when it can be released */}
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
         <meta name='theme-color' content='#F6F1E8' />
