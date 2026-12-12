@@ -25,7 +25,7 @@ const siteNav: SiteNavItem[] = [
     id: 'research',
     label: 'Research',
     href: '/research',
-    live: false,
+    live: true,
     inFooter: true,
   },
   {
