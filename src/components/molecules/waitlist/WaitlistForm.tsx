@@ -23,7 +23,11 @@ type JoinedState = {
 
 const ERROR_MESSAGE = 'Could not join the waitlist. Please try again.'
 
-export const WaitlistForm = (): ReactNode => {
+type WaitlistFormProps = {
+  onJoined?: () => void
+}
+
+export const WaitlistForm = ({ onJoined }: WaitlistFormProps): ReactNode => {
   const pathname = usePathname()
   const [joinWaitlist] = useJoinWaitlist()
   const [joined, setJoined] = useState<JoinedState | null>(null)
@@ -57,6 +61,7 @@ export const WaitlistForm = (): ReactNode => {
         launchCode: signup.launchCode,
         confirmationSent: signup.confirmationSent,
       })
+      onJoined?.()
     } catch (error) {
       logger.error('Waitlist signup error', { error: String(error) })
       Toast.error(ERROR_MESSAGE)
@@ -69,7 +74,9 @@ export const WaitlistForm = (): ReactNode => {
         role='status'
         className='max-w-xl rounded-[2px] border border-ink-border bg-ink-field p-6'
       >
-        <p className='font-serif text-xl text-ink-text'>You&apos;re on the list.</p>
+        <p className='font-serif text-xl text-ink-text'>
+          You&apos;re on the list.
+        </p>
         {joined.launchCode ? (
           <>
             <p className='mt-2 text-ink-muted'>
