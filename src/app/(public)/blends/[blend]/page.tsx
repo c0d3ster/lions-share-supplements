@@ -111,17 +111,17 @@ const BlendPage = async ({ params }: BlendPageProps): Promise<ReactNode> => {
         </p>
         <div className='flex flex-col items-center gap-10 lg:flex-row lg:gap-14'>
           <div
-            className={`flex aspect-square max-h-140 w-full max-w-140 items-center justify-center border border-t-4 border-border-strong bg-band p-8 lg:flex-[1_1_440px] ${accent.borderTop}`}
+            className={`flex aspect-square max-h-140 w-full max-w-140 items-center justify-center border border-t-4 border-border-strong p-8 lg:flex-[1_1_440px] ${tier === 'Gold' ? 'bg-foil-gold' : 'bg-foil-silver'} ${accent.borderTop}`}
           >
             <LionLogoAnimated className={`h-auto w-1/2 ${accent.text}`} />
           </div>
           <div className='w-full min-w-0 lg:flex-[1_1_460px]'>
-            <div className='mb-4 flex items-end justify-between gap-10 sm:gap-16'>
+            <div className='mb-4 flex items-end justify-between gap-6 sm:gap-16'>
               <div className='min-w-0'>
                 <p className={`mb-4.5 ${label} ${accent.text}`}>
                   {timeOfDay} blend · {tier}
                 </p>
-                <h1 className='text-6xl leading-none font-normal sm:text-[88px]'>
+                <h1 className='text-5xl leading-none font-normal sm:text-[88px]'>
                   {name}
                 </h1>
               </div>
@@ -132,9 +132,9 @@ const BlendPage = async ({ params }: BlendPageProps): Promise<ReactNode> => {
                   size='lg'
                   startMs={600}
                   durationMs={1800}
-                  className='mx-auto h-20 w-auto sm:h-28'
+                  className='mx-auto h-16 w-auto sm:h-28'
                 />
-                <figcaption className='mt-2 font-mono text-[11px] tracking-[0.2em] uppercase'>
+                <figcaption className='mt-2 font-mono text-[10px] tracking-[0.15em] uppercase sm:text-[11px] sm:tracking-[0.2em]'>
                   <a
                     href='#molecule'
                     className={`underline decoration-dotted underline-offset-4 ${accent.text}`}
