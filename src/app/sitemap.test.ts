@@ -14,4 +14,18 @@ describe('sitemap.xml', () => {
     expect(response[0]).toHaveProperty('changeFrequency')
     expect(response[0]).toHaveProperty('priority')
   })
+
+  it('lists the research hub and every blend page', () => {
+    const paths = sitemap().map(({ url }) => new URL(url).pathname)
+
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        '/research',
+        '/research/drive',
+        '/research/recover',
+        '/research/cognition',
+        '/research/guardian',
+      ])
+    )
+  })
 })
