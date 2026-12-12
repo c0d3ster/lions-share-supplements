@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test'
 
-const PAGES = ['/', '/contact', '/privacy', '/terms']
+const PAGES = [
+  '/',
+  '/research',
+  '/research/drive',
+  '/contact',
+  '/privacy',
+  '/terms',
+]
 
 test.describe('Site layout at phone width', () => {
   test.use({ viewport: { width: 375, height: 812 } })
