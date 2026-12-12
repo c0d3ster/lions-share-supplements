@@ -69,3 +69,266 @@
     }
   }
 }
+
+/* Home logo draw-in (LionLogoAnimated). Per-element delays and durations are inline styles;
+   with reduced motion the mark renders fully drawn. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-edge {
+      stroke-dasharray: 1 1;
+      animation-name: logo-draw;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    .logo-fade {
+      animation-name: logo-fade;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+    }
+
+    .logo-node,
+    .logo-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-fill-mode: both;
+    }
+
+    .logo-node {
+      animation-name: logo-pop;
+      animation-duration: 420ms;
+      animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Opens once, then blinks on a loop; the second delay is set inline */
+    .logo-eye {
+      animation-name: logo-eye-open, logo-blink;
+      animation-duration: 1000ms, 7000ms;
+      animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1), ease-in-out;
+      animation-iteration-count: 1, infinite;
+      animation-fill-mode: both, none;
+    }
+
+    /* Idle swell: a second, looping animation after the draw-in; delays and
+       durations for both are set inline */
+    .logo-idle .logo-edge {
+      animation-name: logo-draw, logo-swell-line;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: 1, infinite;
+      animation-fill-mode: both, none;
+    }
+
+    .logo-idle line.logo-fade {
+      animation-name: logo-fade, logo-swell-line;
+      animation-timing-function: ease-out, ease-in-out;
+      animation-iteration-count: 1, infinite;
+      animation-fill-mode: both, none;
+    }
+
+    .logo-idle .logo-node,
+    .logo-idle circle.logo-fade {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-name: logo-pop, logo-swell-node;
+      animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1), ease-in-out;
+      animation-iteration-count: 1, infinite;
+      animation-fill-mode: both, none;
+    }
+  }
+}
+
+/* Landing page motion, in the logo's language: lines draw, dots pop, copy rises.
+   Inside a Reveal (src/components/atoms/motion) these wait until it scrolls into view.
+   Delays are inline styles. With reduced motion everything renders in place. */
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-fade {
+      animation: logo-fade 600ms ease-out both;
+    }
+
+    .motion-rise {
+      animation: motion-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .motion-pop {
+      animation: logo-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .motion-draw-x,
+    .motion-draw-x-center {
+      transform-origin: left;
+      animation: motion-draw-x 800ms cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    .motion-draw-x-center {
+      transform-origin: center;
+    }
+
+    /* Labels that reveal left to right, like the molecule names */
+    .motion-wipe {
+      animation: motion-wipe 700ms ease-out both;
+    }
+
+    /* Two-character labels like 01, typed one character at a time */
+    .motion-type {
+      animation: motion-type 360ms steps(2, end) both;
+    }
+
+    [data-reveal]:not([data-revealed]) * {
+      animation-play-state: paused;
+    }
+
+    /* Waitlist ghost lion: nodes twinkle, and a wave runs out from the eyes on signup */
+    .ghost-twinkle {
+      animation: ghost-twinkle 5s ease-in-out infinite;
+    }
+
+    .ghost-wave .ghost-edge,
+    .ghost-wave .ghost-node {
+      animation: ghost-flash 1000ms ease-out both;
+    }
+  }
+
+  .ghost-edge {
+    opacity: 0.1;
+  }
+
+  .ghost-node {
+    opacity: 0.25;
+  }
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes motion-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes motion-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ghost-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Only the peak: before and after, each element sits at its own resting opacity */
+@keyframes ghost-flash {
+  30% {
+    opacity: 0.9;
+  }
+}
+
+/* A single blink near the end of each cycle */
+@keyframes logo-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Idle swell: each element's moment comes early in its cycle, the rest is still */
+@keyframes logo-swell-line {
+  0%,
+  12%,
+  100% {
+    stroke-width: 2.6;
+  }
+  4% {
+    stroke-width: 3.4;
+  }
+}
+
+@keyframes logo-swell-node {
+  0%,
+  12%,
+  100% {
+    transform: scale(1);
+  }
+  4% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes logo-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes logo-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logo-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes logo-eye-open {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
