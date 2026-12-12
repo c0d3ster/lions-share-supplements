@@ -94,7 +94,7 @@ export const SiteHeader = ({
 
   return (
     <header className='border-b border-border bg-background'>
-      <div className='mx-auto flex max-w-300 flex-wrap items-center justify-between gap-4 px-4 py-[18px] sm:px-10'>
+      <div className='mx-auto flex max-w-320 flex-wrap items-center justify-between gap-4 px-4 py-[18px] sm:px-10'>
         <Link
           href='/'
           className='flex items-center gap-3 text-text hover:text-text'
@@ -108,7 +108,11 @@ export const SiteHeader = ({
           </span>
         </Link>
 
-        <nav aria-label='Main' className='hidden items-center gap-7 md:flex'>
+        {/* Right-aligned with the CTA, as on the design canvas */}
+        <nav
+          aria-label='Main'
+          className='hidden items-center gap-7 md:ml-auto md:mr-3 md:flex'
+        >
           {menuItems.map((item) => (
             <Link
               key={item.id}

@@ -28,11 +28,8 @@ export const SiteFooter = ({
   const links = [...menuItems, ...legalLinks]
 
   return (
-    <footer
-      id='faq'
-      className='scroll-mt-4 border-t border-ink-border bg-ink text-ink-muted'
-    >
-      <div className='mx-auto flex max-w-300 flex-wrap justify-between gap-10 px-4 pt-14 pb-12 sm:px-10'>
+    <footer className='border-t border-ink-border bg-ink text-ink-muted'>
+      <div className='mx-auto flex max-w-320 flex-wrap justify-between gap-10 px-4 pt-14 pb-12 sm:px-10'>
         <div className='flex items-center gap-3'>
           {logoUrl && (
             <img src={logoUrl} alt='' className='size-9' aria-hidden='true' />
@@ -55,7 +52,7 @@ export const SiteFooter = ({
         </nav>
       </div>
 
-      <div className='mx-auto max-w-300 px-4 pb-12 sm:px-10'>
+      <div className='mx-auto max-w-320 px-4 pb-12 sm:px-10'>
         <p className='border-t border-ink-border pt-6 text-[13px] leading-relaxed text-ink-faint'>
           {FDA_DISCLAIMER} &copy; {year} Lion&apos;s Share Supplements.
         </p>
