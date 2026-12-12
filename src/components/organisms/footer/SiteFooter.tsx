@@ -28,7 +28,10 @@ export const SiteFooter = ({
   const links = [...menuItems, ...legalLinks]
 
   return (
-    <footer className='border-t border-ink-border bg-ink text-ink-muted'>
+    <footer
+      id='faq'
+      className='scroll-mt-4 border-t border-ink-border bg-ink text-ink-muted'
+    >
       <div className='mx-auto flex max-w-300 flex-wrap justify-between gap-10 px-4 pt-14 pb-12 sm:px-10'>
         <div className='flex items-center gap-3'>
           {logoUrl && (

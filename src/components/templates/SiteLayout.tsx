@@ -18,7 +18,7 @@ const siteNav: SiteNavItem[] = [
     id: 'blends',
     label: 'Blends',
     href: '/#blends',
-    live: false,
+    live: true,
     inFooter: false,
   },
   {
@@ -32,10 +32,11 @@ const siteNav: SiteNavItem[] = [
     id: 'story',
     label: 'Story',
     href: '/#story',
-    live: false,
+    live: true,
     inFooter: false,
   },
-  { id: 'faq', label: 'FAQ', href: '/#faq', live: false, inFooter: true },
+  // The canvas puts #faq on the footer and has no FAQ copy yet
+  { id: 'faq', label: 'FAQ', href: '/#faq', live: true, inFooter: true },
 ]
 
 const toNavItem = ({ id, label, href }: SiteNavItem): NavItem => ({
