@@ -134,6 +134,11 @@
       animation-iteration-count: 1, infinite;
       animation-fill-mode: both, none;
     }
+
+    .logo-idle circle.logo-fade {
+      animation-name: logo-fade, logo-swell-node;
+      animation-timing-function: ease-out, ease-in-out;
+    }
   }
 }
 
@@ -174,7 +179,8 @@
       animation: motion-type 360ms steps(2, end) both;
     }
 
-    [data-reveal]:not([data-revealed]) * {
+    /* Only when the inline script in layout.tsx ran, so no-JS pages still show */
+    [data-js] [data-reveal]:not([data-revealed]) * {
       animation-play-state: paused;
     }
 
