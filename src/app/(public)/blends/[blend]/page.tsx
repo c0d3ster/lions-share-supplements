@@ -116,15 +116,14 @@ const BlendPage = async ({ params }: BlendPageProps): Promise<ReactNode> => {
             <LionLogoAnimated className={`h-auto w-1/2 ${accent.text}`} />
           </div>
           <div className='w-full min-w-0 lg:flex-[1_1_460px]'>
+            {/* Full width above the title row, so the molecule never squeezes it */}
+            <p className={`mb-4.5 ${label} ${accent.text}`}>
+              {timeOfDay} blend · {tier}
+            </p>
             <div className='mb-4 flex items-end justify-between gap-6 sm:gap-16'>
-              <div className='min-w-0'>
-                <p className={`mb-4.5 ${label} ${accent.text}`}>
-                  {timeOfDay} blend · {tier}
-                </p>
-                <h1 className='text-5xl leading-none font-normal sm:text-[88px]'>
-                  {name}
-                </h1>
-              </div>
+              <h1 className='min-w-0 text-[44px] leading-none font-normal sm:text-[88px]'>
+                {name}
+              </h1>
               {/* The anchor molecule, as on the back of the jar */}
               <figure className={`shrink-0 text-center ${accent.text}`}>
                 <MoleculeDiagram
@@ -134,7 +133,7 @@ const BlendPage = async ({ params }: BlendPageProps): Promise<ReactNode> => {
                   durationMs={1800}
                   className='mx-auto h-16 w-auto sm:h-28'
                 />
-                <figcaption className='mt-2 font-mono text-[10px] tracking-[0.15em] uppercase sm:text-[11px] sm:tracking-[0.2em]'>
+                <figcaption className='mt-2 font-mono text-[10px] tracking-[0.1em] uppercase sm:text-[11px] sm:tracking-[0.2em]'>
                   <a
                     href='#molecule'
                     className={`underline decoration-dotted underline-offset-4 ${accent.text}`}
