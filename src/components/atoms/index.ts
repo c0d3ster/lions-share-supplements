@@ -1,3 +1,5 @@
+export * from './brand'
 export * from './controls'
 export * from './feedback'
+export * from './motion'
 export * from './tags'
