@@ -1,4 +1,5 @@
 export * from './billing'
+export * from './blends'
 export * from './footer'
 export * from './navigation'
 export * from './research'
