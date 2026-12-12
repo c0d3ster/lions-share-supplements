@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import { BLEND_ACCENT } from '@/components/molecules'
 import { BlendResearch } from '@/components/organisms'
 import { blends } from '@/content/blends'
 
 export const metadata: Metadata = {
   title: 'Research',
   description:
-    'Every active ingredient in each Lion\'s Share blend, the amount in a scoop, the range used in human studies, and the studies themselves.',
+    "Every active ingredient in each Lion's Share blend, the amount in a scoop, the range used in human studies, and the studies themselves.",
 }
 
 const PRINCIPLES: { title: string; body: string }[] = [
@@ -32,9 +33,9 @@ const PRINCIPLES: { title: string; body: string }[] = [
 const ResearchPage = (): ReactNode => {
   return (
     <>
-      <section className='mx-auto max-w-300 px-4 py-14 sm:px-10 sm:pt-20'>
-        <p className='mb-5 font-mono text-[13px] tracking-[0.06em] break-all text-primary-hover'>
-          lions-share-supplements.com/research
+      <section className='mx-auto max-w-320 px-4 py-14 sm:px-10 sm:pt-20'>
+        <p className='mb-5 font-mono text-[13px] tracking-[0.08em] text-primary-hover uppercase'>
+          Research · Every dose, every study
         </p>
         <h1 className='mb-6 max-w-205 text-[40px] leading-[1.05] font-normal sm:text-5xl lg:text-[64px]'>
           Every dose, and the research behind it.
@@ -49,7 +50,7 @@ const ResearchPage = (): ReactNode => {
             <a
               key={slug}
               href={`#${slug}`}
-              className='border border-text px-4.5 py-3 font-mono text-sm text-text transition-colors hover:border-primary hover:text-primary'
+              className={`border border-text px-4.5 py-3 font-mono text-sm text-text transition-colors ${BLEND_ACCENT[slug].hover}`}
             >
               {name}
             </a>
@@ -58,7 +59,7 @@ const ResearchPage = (): ReactNode => {
       </section>
 
       <section className='border-y border-border bg-band'>
-        <div className='mx-auto max-w-300 px-4 py-20 sm:px-10'>
+        <div className='mx-auto max-w-320 px-4 py-20 sm:px-10'>
           <h2 className='mb-10 text-[32px] font-normal sm:text-[40px]'>
             How we choose and dose
           </h2>
