@@ -1,6 +1,6 @@
 import type { Link } from './blends'
 
-export type FaqItem = {
+type FaqItem = {
   question: string
   answer: [string, ...string[]]
   // Optional follow-up link shown under the answer
