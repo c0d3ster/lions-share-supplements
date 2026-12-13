@@ -35,8 +35,7 @@ const siteNav: SiteNavItem[] = [
     live: true,
     inFooter: false,
   },
-  // Off until the home page has an FAQ section to link to
-  { id: 'faq', label: 'FAQ', href: '/#faq', live: false, inFooter: true },
+  { id: 'faq', label: 'FAQ', href: '/faq', live: true, inFooter: true },
 ]
 
 const toNavItem = ({ id, label, href }: SiteNavItem): NavItem => ({
