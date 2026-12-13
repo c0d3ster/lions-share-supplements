@@ -8,6 +8,7 @@ const PAGES = [
   '/blends/guardian',
   '/research',
   '/research/drive',
+  '/faq',
   '/contact',
   '/privacy',
   '/terms',
@@ -53,7 +54,7 @@ test.describe('Site layout at phone width', () => {
     ).toBeVisible()
   })
 
-  test('uses the Lion\'s Share title', async ({ page }) => {
+  test("uses the Lion's Share title", async ({ page }) => {
     await page.goto('/')
 
     await expect(page).toHaveTitle("Lion's Share")
